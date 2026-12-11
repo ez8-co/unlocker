@@ -86,7 +86,7 @@ pause
     if (Test-Path $portZip) { Remove-Item $portZip -Force }
     Compress-Archive -Path "$portStage\*" -DestinationPath $portZip
 
-    # 3. Installer (.exe via NSIS v3.10 makensis.exe if available, otherwise setup.zip fallback)
+    # 3. Installer (.exe via NSIS v3.10 + nsNiuniuSkin custom skin, otherwise setup.zip fallback)
     $makensisCmd = Get-Command makensis.exe -ErrorAction SilentlyContinue
     $makensisExe = $null
     if ($makensisCmd) {
@@ -96,17 +96,34 @@ pause
     } elseif (Test-Path "${env:ProgramFiles(x86)}\NSIS\makensis.exe") {
         $makensisExe = "${env:ProgramFiles(x86)}\NSIS\makensis.exe"
     }
+    $sevenZipCmd = Get-Command 7z.exe -ErrorAction SilentlyContinue
+    $sevenZipExe = if ($sevenZipCmd) { $sevenZipCmd.Source } elseif (Test-Path "C:\Program Files\7-Zip\7z.exe") { "C:\Program Files\7-Zip\7z.exe" } else { $null }
+
     $installerExe = Join-Path $OutDir "unlocker-$Version-windows-$Arch-installer.exe"
-    if ($makensisExe) {
+    if ($makensisExe -and $sevenZipExe) {
         $absBuild = (Resolve-Path $binStage).Path
         $absOut   = (Resolve-Path $OutDir).Path
         $absRepo  = (Get-Location).Path
-        $absNsi   = Join-Path $absRepo "packaging\windows\unlocker.nsi"
-        $absEula  = Join-Path $absRepo "packaging\windows\EULA.txt"
+        $skinRoot = Join-Path $absRepo "packaging\windows\nsis-skin"
+        $absNsi   = Join-Path $skinRoot "unlocker_skin.nsi"
         $absOutExe = Join-Path $absOut "unlocker-$Version-windows-$Arch-installer.exe"
         $verNum   = $Version.TrimStart("v")
+
+        $appStage = Join-Path $tmpRoot "app_stage"
+        New-Item -ItemType Directory -Force -Path $appStage | Out-Null
+        Copy-Item $guiExe, $cliExe, $shellDll, (Join-Path $absRepo "SKILL.md"), (Join-Path $absRepo "LICENSE"), (Join-Path $absRepo "packaging\windows\EULA.txt") $appStage
+
+        $app7z = Join-Path $tmpRoot "app.7z"
+        & $sevenZipExe a -t7z -mx=9 "$app7z" "$appStage\*" | Out-Null
+        if ($LASTEXITCODE -ne 0) { throw "7z failed packing app.7z" }
+
+        $skinZip = Join-Path $tmpRoot "skin.zip"
+        $skinDir = Join-Path $skinRoot "skin"
+        & $sevenZipExe a -tzip "$skinZip" "$skinDir\*" | Out-Null
+        if ($LASTEXITCODE -ne 0) { throw "7z failed packing skin.zip" }
+
         if (Test-Path $absOutExe) { Remove-Item $absOutExe -Force }
-        & $makensisExe /DVERSION=$verNum /DARCH=$Arch /DBIN_DIR="$absBuild" /DREPO_DIR="$absRepo" /DEULA_PATH="$absEula" /DOUT_FILE="$absOutExe" "$absNsi"
+        & $makensisExe /INPUTCHARSET UTF8 /DVERSION_SHORT=$verNum /DPRODUCT_VERSION="$verNum.0" /DARCH=$Arch /DINSTALL_7Z_PATH="$app7z" /DINSTALL_RES_PATH="$skinZip" /DOUT_FILE="$absOutExe" "$absNsi"
         if ($LASTEXITCODE -ne 0) { throw "makensis failed with exit code $LASTEXITCODE" }
     } else {
         # Fallback: produce an installer package ZIP with one-click setup.ps1 (installs to LocalAppData\Programs\Unlocker + PATH + Start Menu + Shell Ext)

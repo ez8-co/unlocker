@@ -41,9 +41,12 @@ jobs:
         shell: pwsh
         run: ctest --test-dir build -C Release --output-on-failure
 
-      - name: Install UPX & NSIS
+      - name: Install UPX & NSIS v3.10 (MFCer/NSIS-v3.10)
         shell: pwsh
-        run: choco install upx nsis -y --no-progress
+        run: |
+          choco install upx -y --no-progress
+          git clone --depth 1 https://github.com/MFCer/NSIS-v3.10.git C:\nsis-v3.10
+          "C:\nsis-v3.10" | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
 
       - name: Package Installer, CLI, and Portable (${{ matrix.arch }})
         shell: pwsh
