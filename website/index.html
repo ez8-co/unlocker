@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unlocker — 全平台文件、孤立 MMF 与动态库解锁工具</title>
+  <meta name="description" content="Unlocker：文件删不掉、文件夹被占用、移动硬盘弹不出？无需重启电脑或强杀软件，一键查出占用程序并无损解锁。支持 Windows、macOS 与 Linux，提供安装包、绿色便携版与命令行。" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%233b5bff'/%3E%3Cstop offset='52%25' stop-color='%237c3aed'/%3E%3Cstop offset='100%25' stop-color='%2306b6d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='url(%23g)'/%3E%3Cpath d='M22 30v-6a10 10 0 0 1 19.2-4' fill='none' stroke='%23ffffff' stroke-width='5.2' stroke-linecap='round'/%3E%3Crect x='16' y='30' width='32' height='22' rx='6' fill='%23ffffff'/%3E%3Ccircle cx='32' cy='41' r='3.8' fill='%233b5bff'/%3E%3C/svg%3E" />
+  <link rel="alternate icon" href="favicon.ico" sizes="16x16 24x24 32x32 48x48 256x256" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Top Navigation -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="28" height="28">
+            <defs>
+              <linearGradient id="brandGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#3b5bff"/>
+                <stop offset="52%" stop-color="#7c3aed"/>
+                <stop offset="100%" stop-color="#06b6d4"/>
+              </linearGradient>
+            </defs>
+            <rect width="32" height="32" rx="9" fill="url(#brandGrad)"/>
+            <path d="M11 15v-3a5 5 0 0 1 9.6-2" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
+            <rect x="8" y="15" width="16" height="11" rx="3" fill="#fff"/>
+            <circle cx="16" cy="20.5" r="1.9" fill="#3b5bff"/>
+          </svg>
+        </span>
+        <span class="brand-wordmark">Unlocker</span>
+        <span class="brand-ver" id="navVersion">v1.0.0</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#top" class="active" data-i18n="nav_home">首页</a>
+        <a href="#download" data-i18n="nav_download">全平台下载</a>
+        <a href="#engine" data-i18n="nav_engine">多层引擎</a>
+        <a href="#oneliner" data-i18n="nav_cli">一句话 CLI</a>
+        <a href="#agent" data-i18n="nav_agent">AI Agent</a>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="lang-dropdown" id="langDropdown">
+          <button id="langToggleBtn" class="lang-trigger" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="Language">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            <span id="langCurrentLabel">简体中文</span>
+            <svg class="lang-caret" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div id="langMenu" class="lang-menu" role="listbox" aria-label="Select Language">
+            <button type="button" class="lang-option" role="option" data-lang="zh-CN"><span>简体中文</span><span class="lang-check">✓</span></button>
+            <button type="button" class="lang-option" role="option" data-lang="zh-TW"><span>繁體中文</span><span class="lang-check">✓</span></button>
+            <button type="button" class="lang-option" role="option" data-lang="en"><span>English</span><span class="lang-check">✓</span></button>
+            <button type="button" class="lang-option" role="option" data-lang="ja"><span>日本語</span><span class="lang-check">✓</span></button>
+            <button type="button" class="lang-option" role="option" data-lang="ko"><span>한국어</span><span class="lang-check">✓</span></button>
+            <button type="button" class="lang-option" role="option" data-lang="es"><span>Español</span><span class="lang-check">✓</span></button>
+            <button type="button" class="lang-option" role="option" data-lang="de"><span>Deutsch</span><span class="lang-check">✓</span></button>
+          </div>
+        </div>
+        <a href="https://github.com/ez8-co/unlocker" target="_blank" rel="noopener" class="icon-btn" title="GitHub" aria-label="GitHub">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M12 1.27a11 11 0 0 0-3.48 21.46c.55.09.73-.24.73-.53v-1.85c-3.03.66-3.67-1.45-3.67-1.45-.5-1.26-1.21-1.6-1.21-1.6-.99-.68.07-.67.07-.67 1.09.08 1.67 1.12 1.67 1.12.97 1.66 2.54 1.18 3.16.9.1-.7.38-1.18.69-1.45-2.42-.27-4.96-1.21-4.96-5.38 0-1.19.42-2.16 1.12-2.92-.11-.28-.49-1.39.11-2.89 0 0 .92-.29 3 1.12a10.4 10.4 0 0 1 5.5 0c2.08-1.41 3-1.12 3-1.12.6 1.5.22 2.61.11 2.89.7.76 1.12 1.73 1.12 2.92 0 4.18-2.54 5.11-4.97 5.37.39.34.74 1.01.74 2.03v3.01c0 .29.19.63.74.53A11 11 0 0 0 12 1.27Z"/></svg>
+        </a>
+        <button id="themeToggle" class="icon-btn" type="button" title="Toggle theme" aria-label="Toggle theme">
+          <svg class="sun-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+          <svg class="moon-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/></svg>
+        </button>
+        <button id="navDownloadBtn" class="pill-btn pill-btn-sm" type="button">
+          <span data-i18n="nav_btn_dl">下载</span>
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section (WorkBuddy-inspired clean airy layout) -->
+    <section class="hero">
+      <div class="hero-bg-layer" aria-hidden="true"><div class="hero-glow"></div></div>
+      <div class="container hero-inner">
+        <h1 class="hero-title" data-i18n="hero_title">Unlocker 全平台解锁</h1>
+        <p class="hero-subtitle" data-i18n="hero_subtitle">
+          文件删不掉、文件夹被占用、移动硬盘弹不出？无需重启电脑，也不用强杀软件——一键查出是谁占用了文件并无损解锁。支持 Windows、macOS 与 Linux，提供安装包、绿色便携版和命令行，内置 7 国语言并可直接由 AI 助手调用。
+        </p>
+
+        <div class="hero-cta-wrap">
+          <div class="cta-split-anchor" id="ctaAnchor">
+            <div class="cta-pill-group">
+              <a id="heroPrimaryDlLink" class="cta-main-part" href="#download" target="_blank" rel="noopener">
+                <span data-i18n="hero_cta">立即下载 Unlocker</span>
+              </a>
+              <span class="cta-divider" aria-hidden="true"></span>
+              <button id="heroArrowBtn" class="cta-arrow-part" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="downloadPopover" title="选择其他平台与版本">
+                <svg class="cta-chevron" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+            </div>
+
+            <!-- Floating Multi-Platform Download Popover: opens right beside the CTA when clicking the arrow -->
+            <div class="download-popover" id="downloadPopover" role="dialog" aria-label="Download Options">
+              <div class="popover-group-label" data-i18n="pop_desktop">桌面端（点击切换任意机型）</div>
+              <div class="popover-list" id="popoverDesktopList"></div>
+
+              <div class="popover-divider"></div>
+
+              <div class="popover-group-label" data-i18n="pop_formats">当前选中机型 · 三形态直链</div>
+              <div class="popover-selected-target" id="popoverSelectedLabel">Windows x64</div>
+              <div class="popover-formats" id="popoverFormatsList"></div>
+            </div>
+          </div>
+
+          <div class="hero-sub-links">
+            <a href="#download" class="sub-link" id="heroDetectedHint" data-i18n="hero_sublink_all">查看全部机型与版本</a>
+            <span class="dot-sep">·</span>
+            <a href="/SKILL.md" target="_blank" class="sub-link" data-i18n="hero_sublink_skill">在线查看 AI Agent SKILL.md</a>
+          </div>
+        </div>
+
+        <!-- Stage: Clean Centered App Preview Window -->
+        <div class="hero-stage">
+          <!-- App UI Preview Window -->
+          <div class="app-window" aria-label="Unlocker Desktop UI Preview">
+            <div class="app-topbar">
+              <div class="window-dots">
+                <span class="dot dot-red"></span>
+                <span class="dot dot-yellow"></span>
+                <span class="dot dot-green"></span>
+              </div>
+              <div class="app-title-bar">Unlocker · C++20 Parallel Engine · 7 Languages</div>
+              <div class="app-topbar-icons">
+                <span class="mini-pill">⚡ ~0.5 s (6–8×)</span>
+              </div>
+            </div>
+
+            <div class="app-body">
+              <aside class="app-sidebar">
+                <div class="app-side-brand">Unlocker</div>
+                <div class="side-item active">
+                  <span class="side-dot"></span>
+                  <span data-i18n="mock_nav_inspect">占用检查 (只读)</span>
+                </div>
+                <div class="side-item">
+                  <span class="side-dot"></span>
+                  <span data-i18n="mock_nav_fast">快速解锁 (L1)</span>
+                </div>
+                <div class="side-item">
+                  <span class="side-dot"></span>
+                  <span data-i18n="mock_nav_mmf">孤立 MMF 猎手 (L3)</span>
+                </div>
+                <div class="side-item">
+                  <span class="side-dot"></span>
+                  <span data-i18n="mock_nav_dll">动态库卸载 (L4)</span>
+                </div>
+                <div class="side-item">
+                  <span class="side-dot"></span>
+                  <span data-i18n="mock_nav_shell">资源管理器右键</span>
+                </div>
+                <div class="side-footer">
+                  <span data-i18n="mock_langs">7 国语言界面</span>
+                  <span class="tag-emerald">C++20</span>
+                </div>
+              </aside>
+
+              <div class="app-main">
+                <div class="mock-head">
+                  <div>
+                    <div class="mock-heading" data-i18n="mock_heading">先看占用列表，再确认解锁</div>
+                    <div class="mock-path">C:\Workspace\build\engine_core.dll · Auto (Layer 1–4)</div>
+                  </div>
+                  <div class="mock-tabs">
+                    <span class="mock-tab active" data-i18n="mock_tab_proc">按程序 (3)</span>
+                    <span class="mock-tab" data-i18n="mock_tab_file">按文件 (2)</span>
+                  </div>
+                </div>
+
+                <div class="mock-table">
+                  <div class="mock-row mock-row-head">
+                    <span>PID</span>
+                    <span data-i18n="mock_col_proc">占用程序</span>
+                    <span data-i18n="mock_col_type">锁类型 / 层级</span>
+                    <span data-i18n="mock_col_status">动作</span>
+                  </div>
+                  <div class="mock-row">
+                    <span class="mono">14208</span>
+                    <span><strong>office_worker.exe</strong></span>
+                    <span><span class="chip chip-amber">Orphan MMF · L3</span></span>
+                    <span class="mono text-emerald">NtUnmapViewOfSection</span>
+                  </div>
+                  <div class="mock-row">
+                    <span class="mono">8944</span>
+                    <span><strong>plugin_host.exe</strong></span>
+                    <span><span class="chip chip-blue">DLL (3× ref) · L4</span></span>
+                    <span class="mono text-emerald">LdrUnloadDll ×3</span>
+                  </div>
+                  <div class="mock-row">
+                    <span class="mono">6112</span>
+                    <span><strong>explorer.exe</strong></span>
+                    <span><span class="chip chip-slate">File Handle · L1</span></span>
+                    <span class="mono text-emerald">CloseHandle</span>
+                  </div>
+                </div>
+
+                <div class="mock-cli-bar">
+                  <span class="cli-prompt">$</span>
+                  <code>unlocker 'unlock "C:\Workspace\build\engine_core.dll" deep as json'</code>
+                  <span class="mock-action-btn" data-i18n="mock_unlock_btn">确认解锁</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Full Platform & Package Selector Matrix -->
+    <section id="download" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow" data-i18n="dl_eyebrow">多机型 · 三形态发布</span>
+          <h2 data-i18n="dl_title">自由选择任意机型与分发形态</h2>
+          <p data-i18n="dl_desc">自动识别当前设备，亦可一键切换到非当前操作系统或 CPU 架构下载。</p>
+        </div>
+
+        <div class="detect-strip">
+          <span class="detect-dot"></span>
+          <span id="detectedBannerText">正在检测当前设备...</span>
+        </div>
+
+        <div class="target-pills" id="targetGrid" role="tablist" aria-label="Target OS and Architecture"></div>
+
+        <div class="package-cards" id="packageGrid"></div>
+
+        <div class="install-bar">
+          <div class="install-bar-head">
+            <span data-i18n="quick_cmd_label">快速命令行获取 / 一句话运行</span>
+            <button id="copyInstallBtn" class="copy-chip" type="button" data-i18n="copy_btn">复制</button>
+          </div>
+          <pre id="quickInstallCode" class="code-line"></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Multi-Layer Architecture & Parallel Coroutine Section -->
+    <section id="engine" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow" data-i18n="eng_eyebrow">核心技术</span>
+          <h2 data-i18n="eng_title">五层渐进解锁与 C++20 协程并行</h2>
+          <p data-i18n="eng_desc">默认只读检测、按层精准升级，全系统深度并行扫描仅需约 0.5 秒（提速 6×–8×），跨平台攻克孤立 MMF、远端 FD 与动态库卸载难题。</p>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature-card">
+            <div class="feat-badge feat-emerald">Layer 1 · Fast</div>
+            <h3 data-i18n="f1_title">极速定位（20–80 ms）</h3>
+            <p data-i18n="f1_desc">Windows Restart Manager 定向定位，Unix 同 UID 高速遍历，日常普通文件占用毫秒级识别与释放。</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feat-badge feat-sky">Layer 2 · Parallel</div>
+            <h3 data-i18n="f2_title">C++20 协程并行全表扫描</h3>
+            <p data-i18n="f2_desc">零第三方依赖 Stackless 协程线程池，并行穿透 NTFS FileIndex64、Linux mountinfo / OverlayFS copy-up 与 macOS APFS Firmlink。</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feat-badge feat-amber">Layer 3 · Orphan MMF</div>
+            <h3 data-i18n="f3_title">孤立 MMF 视图猎手</h3>
+            <p data-i18n="f3_desc">即使 File 与 Section 句柄早已被关闭，仍可扫遍目标 64 位虚拟地址空间，免远程线程调用 NtUnmapViewOfSection 干净卸载。</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feat-badge feat-violet">Layer 4 · DLL / SO / Dylib</div>
+            <h3 data-i18n="f4_title">跨进程动态库与 FD 释放</h3>
+            <p data-i18n="f4_desc">Windows 多轮 LdrUnloadDll；Linux x86_64/aarch64 零代码页修改 ptrace dup3(/dev/null) 与 dlclose；macOS Mach task_for_pid。</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feat-badge feat-emerald">Layer 5 · OLE2 + Mock</div>
+            <h3 data-i18n="f6_title">OLE2 保护句柄破除与双层 Mock</h3>
+            <p data-i18n="f6_desc">纯用户态跨架构清除 HANDLE_FLAG_PROTECT_FROM_CLOSE 保护标志，并以 LIFO \\.\NUL 句柄与匿名内存视图原位替换，不杀 Word 解锁 .doc 且退出不崩溃。</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feat-badge feat-slate">Malformed Paths</div>
+            <h3 data-i18n="f5_title">畸形路径与保留名专治</h3>
+            <p data-i18n="f5_desc">原生处理 CON/NUL/PRN、尾点与尾空格文件目录；畸形目录自动补 \，旧版 Windows (XP) 尾点目录自动补 .\。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ring3 Benchmark & OLE2 Mock Showcase -->
+    <section id="benchmark" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Ring3 纯用户态实测</span>
+          <h2>零内核驱动，速度反超驱动级工具 16 倍</h2>
+          <p>无需安装 <code>.sys</code> 驱动、兼容 Windows 10/11 内存完整性（HVCI），却能在不杀进程的前提下攻克 Office Word OLE2 保护句柄。</p>
+        </div>
+
+        <div class="bench-grid">
+          <div class="bench-card">
+            <div class="bench-card-head">
+              <strong>Windows Word <code>.doc</code> 解锁耗时对比 (ms，越短越好)</strong>
+              <span class="bench-tag">WINWORD.EXE 本机实测</span>
+            </div>
+            <div class="bench-bars">
+              <div class="bench-row">
+                <div class="bench-meta">
+                  <span class="bench-name"><strong>Unlocker (本项目 · Ring3)</strong></span>
+                  <span class="bench-val bench-val-ours">233 ms（引擎 170 ms）· 基准最快（不杀进程解锁 OLE2）</span>
+                </div>
+                <div class="bench-track"><div class="bench-bar bench-bar-ours" style="width: 6.2%;"></div></div>
+              </div>
+              <div class="bench-row">
+                <div class="bench-meta">
+                  <span class="bench-name">Sysinternals Handle64 (Ring3)</span>
+                  <span class="bench-val">1084 ms（慢 4.7x · 仅检测不解锁）</span>
+                </div>
+                <div class="bench-track"><div class="bench-bar" style="width: 28.6%;"></div></div>
+              </div>
+              <div class="bench-row">
+                <div class="bench-meta">
+                  <span class="bench-name">LockHunter (Ring0 内核驱动)</span>
+                  <span class="bench-val">3783 ms（慢 16.2x · OLE2 需杀进程）</span>
+                </div>
+                <div class="bench-track"><div class="bench-bar" style="width: 100%;"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bench-highlights">
+            <article class="feature-card">
+              <div class="feat-badge feat-blue">Zero Driver · Ring3</div>
+              <h3>纯用户态零蓝屏风险</h3>
+              <p>不注入内核驱动（<code>.sys</code>），不与 HVCI 内核隔离或反作弊冲突；比带驱动的同类工具快 16 倍。</p>
+            </article>
+            <article class="feature-card">
+              <div class="feat-badge feat-purple">NTFS FileIndex64 · WOW64</div>
+              <h3>硬链接与跨架构无死角命中</h3>
+              <p>直接比对 NTFS 64 位文件索引号并穿透 32/64 位进程边界，哪怕硬链接、符号链接或 <code>subst</code> 虚拟盘占用也能一次查全。</p>
+            </article>
+          </div>
+        </div>
+
+        <div class="bench-grid" style="margin-top: 22px;">
+          <div class="bench-card">
+            <div class="bench-card-head">
+              <strong>Linux 占用检测与无损解锁耗时对比 (ms，80+ 并发进程 8 次中位数)</strong>
+              <span class="bench-tag">WSL Alpine 实测</span>
+            </div>
+            <div class="bench-bars">
+              <div class="bench-row">
+                <div class="bench-meta">
+                  <span class="bench-name"><strong>Unlocker --fast (getdents64 + 零流扫描)</strong></span>
+                  <span class="bench-val bench-val-ours">6.90 ms (min 5.66 ms · 常规负载 6.28 ms)</span>
+                </div>
+                <div class="bench-track"><div class="bench-bar bench-bar-ours" style="width: 6.4%;"></div></div>
+              </div>
+              <div class="bench-row">
+                <div class="bench-meta">
+                  <span class="bench-name"><strong>Unlocker --deep (句柄 / 孤立 mmap / 不杀进程解锁)</strong></span>
+                  <span class="bench-val bench-val-ours">7.85 ms (80+ 进程) · 4.54 ms (常规) / 4.88 ms (目录) / 5.01 ms (解锁)</span>
+                </div>
+                <div class="bench-track"><div class="bench-bar bench-bar-ours" style="width: 7.3%;"></div></div>
+              </div>
+              <div class="bench-row">
+                <div class="bench-meta">
+                  <span class="bench-name">fuser (PSmisc 23.7)</span>
+                  <span class="bench-val">43.13 ms (慢 6.2x · 仅检测，-k 需杀进程)</span>
+                </div>
+                <div class="bench-track"><div class="bench-bar" style="width: 39.9%;"></div></div>
+              </div>
+              <div class="bench-row">
+                <div class="bench-meta">
+                  <span class="bench-name">lsof 4.99.4</span>
+                  <span class="bench-val">108.08 ms (慢 15.7x · 仅检测不支持解锁)</span>
+                </div>
+                <div class="bench-track"><div class="bench-bar" style="width: 100%;"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bench-highlights">
+            <article class="feature-card">
+              <div class="feat-badge feat-emerald">Non-Destructive · ptrace</div>
+              <h3>不杀进程远程解锁</h3>
+              <p>通过 <code>dup3(/dev/null)</code> 与 <code>munmap</code> 在 <code>5 ms</code> 内释放持锁，宿主进程存活；不像 <code>fuser -k</code> 必须强杀。</p>
+            </article>
+            <article class="feature-card">
+              <div class="feat-badge feat-sky">Containers · Mounts · Locks</div>
+              <h3>穿透容器与内核服务盲点</h3>
+              <p>覆盖 Docker <code>mnt</code> 命名空间、<code>overlay2</code>、<code>/proc/locks</code>、Samba/NFS、<code>mdadm</code>/LVM、Loop 与 Swap。</p>
+            </article>
+          </div>
+        </div>
+
+        <div class="bench-grid" style="margin-top: 22px;">
+          <div class="bench-card">
+            <div class="bench-card-head">
+              <strong>macOS (Apple Silicon) 占用检测与 Mach 无损解锁耗时对比 (ms)</strong>
+              <span class="bench-tag">macOS 26.6.2 arm64 实测</span>
+            </div>
+            <div class="bench-bars">
+              <div class="bench-row">
+                <div class="bench-meta">
+                  <span class="bench-name"><strong>Unlocker --fast (libproc 快速检测)</strong></span>
+                  <span class="bench-val bench-val-ours">6.17 ms (min 3.57 ms · 比 lsof 快 3.9x)</span>
+                </div>
+                <div class="bench-track"><div class="bench-bar bench-bar-ours" style="width: 24.2%;"></div></div>
+              </div>
+              <div class="bench-row">
+                <div class="bench-meta">
+                  <span class="bench-name"><strong>Unlocker sudo 无损解锁 (宿主存活)</strong></span>
+                  <span class="bench-val bench-val-ours">8 ms (dup2(/dev/null)) / 69 ms (mach_vm_deallocate mmap)</span>
+                </div>
+                <div class="bench-track"><div class="bench-bar bench-bar-ours" style="width: 31.3%;"></div></div>
+              </div>
+              <div class="bench-row">
+                <div class="bench-meta">
+                  <span class="bench-name"><strong>Unlocker --deep (全进程 VM + dyld_shared_cache 跳过)</strong></span>
+                  <span class="bench-val bench-val-ours">25.52 ms (句柄) / 25.37 ms (孤立 mmap)</span>
+                </div>
+                <div class="bench-track"><div class="bench-bar bench-bar-ours" style="width: 100%;"></div></div>
+              </div>
+              <div class="bench-row">
+                <div class="bench-meta">
+                  <span class="bench-name">macOS 自带 lsof</span>
+                  <span class="bench-val">23.85 ms (仅检测，不支持无损解锁)</span>
+                </div>
+                <div class="bench-track"><div class="bench-bar" style="width: 93.5%;"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bench-highlights">
+            <article class="feature-card">
+              <div class="feat-badge feat-purple">Mach VM · dyld_shared_cache</div>
+              <h3>自动跳过系统共享缓存区</h3>
+              <p><code>--deep</code> 自动识别 <code>dyld_shared_cache</code> 区域并跳过冗余解析，大幅压缩 Apple Silicon 全进程 VM 扫描耗时。</p>
+            </article>
+            <article class="feature-card">
+              <div class="feat-badge feat-emerald">task_for_pid · Native Cocoa</div>
+              <h3>Mach 远程解锁 + 原生 AppKit</h3>
+              <p>通过 <code>task_for_pid</code> 注入 <code>dup2(/dev/null)</code> 与 <code>mach_vm_deallocate</code> 不杀进程释锁，搭配原生 Cocoa 界面与 Finder 右键服务。</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- One-Liner CLI Showcase -->
+    <section id="oneliner" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow" data-i18n="cli_eyebrow">命令行体验</span>
+          <h2 data-i18n="cli_title">像说话一样的一句话 CLI 与管道</h2>
+          <p data-i18n="cli_desc">参考 filens / drj 的极简交互：直接传路径即可只读检查，支持中英文一句话意图指令与标准输入管道。</p>
+        </div>
+
+        <div class="cli-cards">
+          <div class="cli-card">
+            <div class="cli-card-top">
+              <span class="cli-label" data-i18n="cli_c1">直接传路径 → 只读占用检查</span>
+              <button class="copy-chip" type="button" data-copy-cmd="unlocker &quot;C:\path\to\locked_folder&quot;" data-i18n="copy_btn">复制</button>
+            </div>
+            <pre class="code-block">unlocker "C:\path\to\locked_folder"</pre>
+          </div>
+
+          <div class="cli-card">
+            <div class="cli-card-top">
+              <span class="cli-label" data-i18n="cli_c2">一句话深度解锁（中/英文皆可）</span>
+              <button class="copy-chip" type="button" data-copy-cmd="unlocker 'unlock &quot;C:\path\to\file.dat&quot; deep as json'" data-i18n="copy_btn">复制</button>
+            </div>
+            <pre class="code-block">unlocker 'unlock "C:\path\to\file.dat" deep as json'
+unlocker '深度解锁 "C:\path\to\file.dat" json'</pre>
+          </div>
+
+          <div class="cli-card">
+            <div class="cli-card-top">
+              <span class="cli-label" data-i18n="cli_c3">管道输入与脚本退出码检查</span>
+              <button class="copy-chip" type="button" data-copy-cmd="echo 'inspect &quot;C:\path\to\file.dat&quot; as json' | unlocker" data-i18n="copy_btn">复制</button>
+            </div>
+            <pre class="code-block">echo 'inspect "C:\path\to\file.dat" as json' | unlocker
+unlocker check --exit-on-lock "C:\path\to\file.dat"</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AI Agent SKILL.md Section -->
+    <section id="agent" class="section">
+      <div class="container agent-grid">
+        <div class="agent-copy">
+          <span class="eyebrow" data-i18n="agent_eyebrow">AI Agent 原生集成</span>
+          <h2 data-i18n="agent_title">开箱即用的 SKILL.md（消融实测 12/12）</h2>
+          <p data-i18n="agent_desc">
+            每个发行包均内置经过 5 组盲测消融优化的 SKILL.md，完整规范先只读扫描、孤立 MMF 升级、关键系统进程保护盾、结构化 --json 字段与 0/1/2/3 退出码协议。
+          </p>
+          <div class="agent-btns">
+            <a href="/SKILL.md" target="_blank" class="pill-btn pill-btn-md" data-i18n="agent_view_skill">查看 /SKILL.md</a>
+            <button id="copyAgentCmdBtn" class="outline-btn" type="button" data-i18n="agent_copy_cmd">复制 Agent JSON 命令</button>
+          </div>
+        </div>
+
+        <div class="agent-code">
+          <div class="code-header">
+            <span class="mono">unlocker inspect --json --mode deep "locked.dat"</span>
+            <span class="tag-emerald">exit 0</span>
+          </div>
+<pre class="code-json">{
+  "platform": "windows",
+  "is_locked": true,
+  "total_locking_processes": 1,
+  "elapsed_ms": 490,
+  "by_process": [{
+    "pid": 14208,
+    "process_name": "office_worker.exe",
+    "has_orphan_mmf": true,
+    "is_critical_process": false,
+    "lock_kinds": ["mmf_view"]
+  }]
+}</pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <strong>Unlocker</strong>
+        <span>·</span>
+        <span data-i18n="footer_license">MIT 开源协议</span>
+        <span>·</span>
+        <span>© 2010–2026 <a href="https://github.com/ez8-co/unlocker" target="_blank" rel="noopener">ez8-co / Zhang Wei</a></span>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/ez8-co/unlocker" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/ez8-co/unlocker/releases" target="_blank" rel="noopener">Releases</a>
+        <a href="/SKILL.md" target="_blank">SKILL.md</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

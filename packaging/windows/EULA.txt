@@ -1,0 +1,12 @@
+End User License Agreement (EULA) for Unlocker
+
+Copyright (c) 2026 orca-zhang. All rights reserved.
+
+1. Grant of License
+orca-zhang grants you a non-exclusive, non-transferable license to install and use Unlocker on Windows, macOS, and Linux systems in accordance with the accompanying MIT License.
+
+2. Ring3 User-Mode Operation
+Unlocker operates in user mode (Ring3) without installing kernel-mode drivers (.sys). By using handle-closing, memory-view unmapping, or process-termination features, you acknowledge that forcibly detaching handles from running applications may cause unsaved changes in those applications to require saving to a new location.
+
+3. Disclaimer of Warranty
+This software is provided by orca-zhang "AS IS", without warranty of any kind, express or implied. In no event shall orca-zhang be liable for any claim, damages, or other liability arising from the use of this software.

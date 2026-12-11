@@ -1,0 +1,209 @@
+name: Build & Publish Multi-Platform Releases
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release version tag (e.g. v1.0.0)'
+        required: true
+        default: 'v1.0.0'
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: x64
+            cmake_arch: x64
+          - arch: arm64
+            cmake_arch: ARM64
+          - arch: x86
+            cmake_arch: Win32
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configure & Build (${{ matrix.arch }})
+        shell: pwsh
+        run: |
+          cmake -S . -B build -G "Visual Studio 17 2022" -A ${{ matrix.cmake_arch }} -DUNLOCKER_BUILD_TESTS=ON
+          cmake --build build --config Release --parallel
+
+      - name: Run Integration Tests (x64)
+        if: matrix.arch == 'x64'
+        shell: pwsh
+        run: ctest --test-dir build -C Release --output-on-failure
+
+      - name: Install UPX
+        shell: pwsh
+        run: choco install upx -y --no-progress
+
+      - name: Package Installer, CLI, and Portable (${{ matrix.arch }})
+        shell: pwsh
+        run: |
+          $ver = "${{ github.ref_name }}"
+          if (-not $ver.StartsWith("v")) { $ver = "${{ inputs.tag }}" }
+          & .\packaging\windows\package.ps1 -BuildDir build\Release -OutDir dist -Arch ${{ matrix.arch }} -Version $ver -CompressUpx
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-${{ matrix.arch }}
+          path: dist/*
+
+  build-macos:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: arm64
+            runner: macos-14
+            osx_arch: arm64
+          - arch: x64
+            runner: macos-13
+            osx_arch: x86_64
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configure & Build (${{ matrix.arch }})
+        run: |
+          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_OSX_ARCHITECTURES=${{ matrix.osx_arch }}
+          cmake --build build --config Release --parallel
+
+      - name: Strip & Compress (upx -1) + Package DMG Installer, CLI, and Portable (${{ matrix.arch }})
+        run: |
+          brew install upx || true
+          strip -x build/unlocker || true
+          strip -x build/Unlocker.app/Contents/MacOS/Unlocker || true
+          if command -v upx >/dev/null 2>&1; then
+            upx -1 build/unlocker || true
+            upx -1 build/Unlocker.app/Contents/MacOS/Unlocker || true
+          fi
+          codesign --force --sign - build/unlocker || true
+          codesign --force --deep --sign - build/Unlocker.app || true
+
+          VER="${GITHUB_REF_NAME}"
+          [[ "$VER" == v* ]] || VER="${{ inputs.tag }}"
+          mkdir -p dist stage_portable stage_cli stage_dmg
+
+          # 1. CLI-only archive
+          cp build/unlocker SKILL.md LICENSE README.md stage_cli/
+          tar -czf "dist/unlocker-${VER}-macos-${{ matrix.arch }}-cli.tar.gz" -C stage_cli .
+
+          # 2. Portable archive (Unlocker.app + CLI + SKILL.md)
+          cp -R build/Unlocker.app build/unlocker SKILL.md LICENSE README.md stage_portable/
+          zip -r "dist/unlocker-${VER}-macos-${{ matrix.arch }}-portable.zip" stage_portable
+
+          # 3. DMG Installer
+          cp -R build/Unlocker.app stage_dmg/
+          ln -s /Applications stage_dmg/Applications
+          hdiutil create -volname "Unlocker ${VER}" -srcfolder stage_dmg -ov -format UDZO \
+            "dist/unlocker-${VER}-macos-${{ matrix.arch }}-installer.dmg"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: macos-${{ matrix.arch }}
+          path: dist/*
+
+  build-linux:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: x64
+            runner: ubuntu-latest
+          - arch: arm64
+            runner: ubuntu-24.04-arm
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install GTK3, WebKit2GTK, and UPX
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libgtk-3-dev libwebkit2gtk-4.1-dev dpkg-dev upx-ucl
+
+      - name: Configure & Build (${{ matrix.arch }})
+        run: |
+          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+          cmake --build build --config Release --parallel
+          ctest --test-dir build --output-on-failure
+
+      - name: Strip & Compress (upx -1) + Package DEB Installer, CLI, and Portable (${{ matrix.arch }})
+        run: |
+          strip --strip-all build/unlocker build/unlocker-gui
+          upx -1 build/unlocker build/unlocker-gui || true
+
+          VER="${GITHUB_REF_NAME}"
+          [[ "$VER" == v* ]] || VER="${{ inputs.tag }}"
+          DEB_VER="${VER#v}"
+          DEB_ARCH="amd64"
+          if [ "${{ matrix.arch }}" = "arm64" ]; then DEB_ARCH="arm64"; fi
+          mkdir -p dist stage_cli stage_portable
+
+          # 1. CLI-only archive
+          cp build/unlocker SKILL.md LICENSE README.md stage_cli/
+          tar -czf "dist/unlocker-${VER}-linux-${{ matrix.arch }}-cli.tar.gz" -C stage_cli .
+
+          # 2. Portable archive (CLI + GUI + SKILL.md)
+          cp build/unlocker build/unlocker-gui SKILL.md LICENSE README.md stage_portable/
+          tar -czf "dist/unlocker-${VER}-linux-${{ matrix.arch }}-portable.tar.gz" -C stage_portable .
+
+          # 3. Debian/Ubuntu .deb Installer
+          PKG="stage_deb"
+          mkdir -p "${PKG}/DEBIAN" "${PKG}/usr/bin" "${PKG}/usr/share/doc/unlocker" "${PKG}/usr/share/applications"
+          cp build/unlocker build/unlocker-gui "${PKG}/usr/bin/"
+          cp SKILL.md LICENSE README.md "${PKG}/usr/share/doc/unlocker/"
+          cat > "${PKG}/usr/share/applications/unlocker.desktop" << 'EOF'
+          [Desktop Entry]
+          Name=Unlocker
+          Comment=Multi-Layer File, Mount & Shared Library Unlocker
+          Exec=/usr/bin/unlocker-gui %F
+          Terminal=false
+          Type=Application
+          Categories=System;Utility;
+          EOF
+          cat > "${PKG}/DEBIAN/control" << EOF
+          Package: unlocker
+          Version: ${DEB_VER}
+          Section: utils
+          Priority: optional
+          Architecture: ${DEB_ARCH}
+          Maintainer: ez8-co <orca.zhang@yahoo.com>
+          Description: Cross-platform multi-layer file, mount, MMF & shared library unlocker
+          EOF
+          dpkg-deb --build "${PKG}" "dist/unlocker-${VER}-linux-${{ matrix.arch }}-installer.deb"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: linux-${{ matrix.arch }}
+          path: dist/*
+
+  publish-release:
+    needs: [ build-windows, build-macos, build-linux ]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: all-dist
+          merge-multiple: true
+
+      - name: Generate SHA256SUMS.txt
+        run: |
+          cd all-dist
+          sha256sum * > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || inputs.tag }}
+          generate_release_notes: true
+          files: all-dist/*

@@ -41,3 +41,8 @@
 *.user
 *.suo
 Debug
+Release
+build/
+dist/
+CMakeCache.txt
+CMakeFiles/
