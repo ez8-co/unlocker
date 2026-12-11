@@ -339,12 +339,34 @@ function t(key) {
   return (I18N[currentLang] && I18N[currentLang][key]) || I18N["en"][key] || key;
 }
 
-const RELEASE_ASSET_SIZES = {};
+const RELEASE_ASSET_SIZES = {
+  "unlocker-v1.0.0-windows-x64-installer.exe": 462 * 1024,
+  "unlocker-v1.0.0-windows-x64-cli.zip": 176 * 1024,
+  "unlocker-v1.0.0-windows-x64-portable.zip": 400 * 1024,
+  "unlocker-v1.0.0-windows-arm64-installer.exe": 447 * 1024,
+  "unlocker-v1.0.0-windows-arm64-cli.zip": 170 * 1024,
+  "unlocker-v1.0.0-windows-arm64-portable.zip": 388 * 1024,
+  "unlocker-v1.0.0-windows-x86-installer.exe": 414 * 1024,
+  "unlocker-v1.0.0-windows-x86-cli.zip": 155 * 1024,
+  "unlocker-v1.0.0-windows-x86-portable.zip": 354 * 1024,
+  "unlocker-v1.0.0-macos-arm64.dmg": Math.round(96.9 * 1024),
+  "unlocker-v1.0.0-macos-arm64-cli.tar.gz": 116 * 1024,
+  "unlocker-v1.0.0-macos-arm64-portable.tar.gz": 190 * 1024,
+  "unlocker-v1.0.0-macos-x64.dmg": 106 * 1024,
+  "unlocker-v1.0.0-macos-x64-cli.tar.gz": 124 * 1024,
+  "unlocker-v1.0.0-macos-x64-portable.tar.gz": 206 * 1024,
+  "unlocker-v1.0.0-linux-x64.deb": 298 * 1024,
+  "unlocker-v1.0.0-linux-x64-cli.tar.gz": 175 * 1024,
+  "unlocker-v1.0.0-linux-x64-portable.tar.gz": 317 * 1024,
+  "unlocker-v1.0.0-linux-arm64.deb": 223 * 1024,
+  "unlocker-v1.0.0-linux-arm64-cli.tar.gz": 134 * 1024,
+  "unlocker-v1.0.0-linux-arm64-portable.tar.gz": 239 * 1024
+};
 
 function formatPackageSize(fileName) {
   const bytes = RELEASE_ASSET_SIZES[fileName];
   if (!bytes || bytes <= 0) return "";
-  if (bytes < 1024 * 1024) return ` · ${(bytes / 1024).toFixed(0)} KB`;
+  if (bytes < 1024 * 1024) return ` · ${(bytes / 1024).toFixed(bytes < 100 * 1024 ? 1 : 0)} KB`;
   return ` · ${(bytes / (1024 * 1024)).toFixed(2)} MB`;
 }
 

@@ -109,9 +109,21 @@
 
 每次发布自动产出 **Windows (`x64`/`arm64`/`x86`)**、**macOS (`arm64` Apple Silicon / `x64` Intel)**、**Linux (`x64`/`arm64`)** 三形态包：
 
-1. **安装包 (Installer)**：Windows `.exe` 安装向导（自动集成 Explorer 右键菜单）、macOS `.dmg`（`Unlocker.app` + Finder 右键服务）、Linux `.deb`
+1. **安装包 (Installer)**：Windows `.exe` 安装向导（NSIS Unicode，自动集成 Explorer 右键菜单）、macOS `.dmg`（`Unlocker.app` + Finder 快速操作）、Linux `.deb`
 2. **命令行版 (CLI)**：超小单文件二进制 + `SKILL.md`，适合脚本、CI 与 AI Agent
 3. **绿色版 / 便携版 (Portable)**：免安装 `.zip` / `.tar.gz`，解压即用，内置 GUI + CLI + 右键一键开关脚本
+
+#### `v1.0.0` 全平台下载地址与包大小（`gh-proxy.com` 国内加速）
+
+| 平台与架构 | 安装包 (Installer) | 命令行版 (CLI) | 绿色便携版 (Portable) |
+| :--- | :---: | :---: | :---: |
+| **Windows x64** | [`.exe` (462 KB)](https://gh-proxy.com/https://github.com/ez8-co/unlocker/releases/download/v1.0.0/unlocker-v1.0.0-windows-x64-installer.exe) | [`.zip` (176 KB)](https://gh-proxy.com/https://github.com/ez8-co/unlocker/releases/download/v1.0.0/unlocker-v1.0.0-windows-x64-cli.zip) | [`.zip` (400 KB)](https://gh-proxy.com/https://github.com/ez8-co/unlocker/releases/download/v1.0.0/unlocker-v1.0.0-windows-x64-portable.zip) |
+| **Windows ARM64** | [`.exe` (447 KB)](https://gh-proxy.com/https://github.com/ez8-co/unlocker/releases/download/v1.0.0/unlocker-v1.0.0-windows-arm64-installer.exe) | [`.zip` (170 KB)](https://gh-proxy.com/https://github.com/ez8-co/unlocker/releases/download/v1.0.0/unlocker-v1.0.0-windows-arm64-cli.zip) | [`.zip` (388 KB)](https://gh-proxy.com/https://github.com/ez8-co/unlocker/releases/download/v1.0.0/unlocker-v1.0.0-windows-arm64-portable.zip) |
+| **Windows x86** | [`.exe` (414 KB)](https://gh-proxy.com/https://github.com/ez8-co/unlocker/releases/download/v1.0.0/unlocker-v1.0.0-windows-x86-installer.exe) | [`.zip` (155 KB)](https://gh-proxy.com/https://github.com/ez8-co/unlocker/releases/download/v1.0.0/unlocker-v1.0.0-windows-x86-cli.zip) | [`.zip` (354 KB)](https://gh-proxy.com/https://github.com/ez8-co/unlocker/releases/download/v1.0.0/unlocker-v1.0.0-windows-x86-portable.zip) |
+| **macOS Apple Silicon** | [`.dmg` (96.9 KB)](https://gh-proxy.com/https://github.com/ez8-co/unlocker/releases/download/v1.0.0/unlocker-v1.0.0-macos-arm64.dmg) | [`.tar.gz` (116 KB)](https://gh-proxy.com/https://github.com/ez8-co/unlocker/releases/download/v1.0.0/unlocker-v1.0.0-macos-arm64-cli.tar.gz) | [`.tar.gz` (190 KB)](https://gh-proxy.com/https://github.com/ez8-co/unlocker/releases/download/v1.0.0/unlocker-v1.0.0-macos-arm64-portable.tar.gz) |
+| **macOS Intel x64** | [`.dmg` (106 KB)](https://gh-proxy.com/https://github.com/ez8-co/unlocker/releases/download/v1.0.0/unlocker-v1.0.0-macos-x64.dmg) | [`.tar.gz` (124 KB)](https://gh-proxy.com/https://github.com/ez8-co/unlocker/releases/download/v1.0.0/unlocker-v1.0.0-macos-x64-cli.tar.gz) | [`.tar.gz` (206 KB)](https://gh-proxy.com/https://github.com/ez8-co/unlocker/releases/download/v1.0.0/unlocker-v1.0.0-macos-x64-portable.tar.gz) |
+| **Linux x64** | [`.deb` (298 KB)](https://gh-proxy.com/https://github.com/ez8-co/unlocker/releases/download/v1.0.0/unlocker-v1.0.0-linux-x64.deb) | [`.tar.gz` (175 KB)](https://gh-proxy.com/https://github.com/ez8-co/unlocker/releases/download/v1.0.0/unlocker-v1.0.0-linux-x64-cli.tar.gz) | [`.tar.gz` (317 KB)](https://gh-proxy.com/https://github.com/ez8-co/unlocker/releases/download/v1.0.0/unlocker-v1.0.0-linux-x64-portable.tar.gz) |
+| **Linux ARM64** | [`.deb` (223 KB)](https://gh-proxy.com/https://github.com/ez8-co/unlocker/releases/download/v1.0.0/unlocker-v1.0.0-linux-arm64.deb) | [`.tar.gz` (134 KB)](https://gh-proxy.com/https://github.com/ez8-co/unlocker/releases/download/v1.0.0/unlocker-v1.0.0-linux-arm64-cli.tar.gz) | [`.tar.gz` (239 KB)](https://gh-proxy.com/https://github.com/ez8-co/unlocker/releases/download/v1.0.0/unlocker-v1.0.0-linux-arm64-portable.tar.gz) |
 
 官方下载页：[https://unlocker-one.vercel.app](https://unlocker-one.vercel.app)（源码位于 [website/](website/)）。
 
