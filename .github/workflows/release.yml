@@ -33,7 +33,7 @@ jobs:
       - name: Configure & Build (${{ matrix.arch }})
         shell: pwsh
         run: |
-          cmake -S . -B build -G "Visual Studio 17 2022" -A ${{ matrix.cmake_arch }} -DUNLOCKER_BUILD_TESTS=ON
+          cmake -S . -B build -A ${{ matrix.cmake_arch }} -DUNLOCKER_BUILD_TESTS=ON
           cmake --build build --config Release --parallel
 
       - name: Run Integration Tests (x64)
@@ -63,10 +63,10 @@ jobs:
       matrix:
         include:
           - arch: arm64
-            runner: macos-14
+            runner: macos-latest
             osx_arch: arm64
           - arch: x64
-            runner: macos-13
+            runner: macos-latest
             osx_arch: x86_64
     runs-on: ${{ matrix.runner }}
     steps:
@@ -99,13 +99,13 @@ jobs:
 
           # 2. Portable archive (Unlocker.app + CLI + SKILL.md)
           cp -R build/Unlocker.app build/unlocker SKILL.md LICENSE README.md stage_portable/
-          zip -r "dist/unlocker-${VER}-macos-${{ matrix.arch }}-portable.zip" stage_portable
+          tar -czf "dist/unlocker-${VER}-macos-${{ matrix.arch }}-portable.tar.gz" -C stage_portable .
 
           # 3. DMG Installer
           cp -R build/Unlocker.app stage_dmg/
           ln -s /Applications stage_dmg/Applications
           hdiutil create -volname "Unlocker ${VER}" -srcfolder stage_dmg -ov -format UDZO \
-            "dist/unlocker-${VER}-macos-${{ matrix.arch }}-installer.dmg"
+            "dist/unlocker-${VER}-macos-${{ matrix.arch }}.dmg"
 
       - uses: actions/upload-artifact@v4
         with:
@@ -179,7 +179,7 @@ jobs:
           Maintainer: ez8-co <orca.zhang@yahoo.com>
           Description: Cross-platform multi-layer file, mount, MMF & shared library unlocker
           EOF
-          dpkg-deb --build "${PKG}" "dist/unlocker-${VER}-linux-${{ matrix.arch }}-installer.deb"
+          dpkg-deb --build "${PKG}" "dist/unlocker-${VER}-linux-${{ matrix.arch }}.deb"
 
       - uses: actions/upload-artifact@v4
         with:
