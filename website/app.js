@@ -25,10 +25,11 @@ const TARGETS = [
     arch: "x64",
     label: "Windows x64",
     shortLabel: "Windows x64 (兼容 ARM64)",
+    shortLabelKey: "sl_win_x64",
     packages: {
-      installer: { file: (v) => `unlocker-${v}-windows-x64-installer.exe`, ext: ".exe", meta: "GUI + CLI + Explorer 右键" },
+      installer: { file: (v) => `unlocker-${v}-windows-x64-installer.exe`, ext: ".exe", meta: "GUI + CLI + Explorer 右键", metaKey: "meta_win_inst" },
       cli:       { file: (v) => `unlocker-${v}-windows-x64-cli.zip`, ext: ".zip", meta: "unlocker.exe + SKILL.md" },
-      portable:  { file: (v) => `unlocker-${v}-windows-x64-portable.zip`, ext: ".zip", meta: "免安装 · GUI + CLI + 脚本" }
+      portable:  { file: (v) => `unlocker-${v}-windows-x64-portable.zip`, ext: ".zip", meta: "免安装 · GUI + CLI + 脚本", metaKey: "meta_win_port" }
     },
     quickCmd: (v) => `irm https://gh-proxy.com/https://github.com/${REPO}/releases/download/${v}/unlocker-${v}-windows-x64-cli.zip -OutFile unlocker.zip; Expand-Archive unlocker.zip -Force; .\\unlocker\\unlocker.exe "C:\\path\\to\\locked"`
   },
@@ -39,9 +40,9 @@ const TARGETS = [
     label: "Windows ARM64",
     shortLabel: "Windows ARM64",
     packages: {
-      installer: { file: (v) => `unlocker-${v}-windows-arm64-installer.exe`, ext: ".exe", meta: "GUI + CLI + Explorer 右键" },
+      installer: { file: (v) => `unlocker-${v}-windows-arm64-installer.exe`, ext: ".exe", meta: "GUI + CLI + Explorer 右键", metaKey: "meta_win_inst" },
       cli:       { file: (v) => `unlocker-${v}-windows-arm64-cli.zip`, ext: ".zip", meta: "unlocker.exe + SKILL.md" },
-      portable:  { file: (v) => `unlocker-${v}-windows-arm64-portable.zip`, ext: ".zip", meta: "免安装 · GUI + CLI + 脚本" }
+      portable:  { file: (v) => `unlocker-${v}-windows-arm64-portable.zip`, ext: ".zip", meta: "免安装 · GUI + CLI + 脚本", metaKey: "meta_win_port" }
     },
     quickCmd: (v) => `irm https://gh-proxy.com/https://github.com/${REPO}/releases/download/${v}/unlocker-${v}-windows-arm64-cli.zip -OutFile unlocker.zip; Expand-Archive unlocker.zip -Force; .\\unlocker\\unlocker.exe "C:\\path\\to\\locked"`
   },
@@ -51,10 +52,11 @@ const TARGETS = [
     arch: "x86",
     label: "Windows x86 (32-bit)",
     shortLabel: "Windows x86 (32位)",
+    shortLabelKey: "sl_win_x86",
     packages: {
-      installer: { file: (v) => `unlocker-${v}-windows-x86-installer.exe`, ext: ".exe", meta: "GUI + CLI + Explorer 右键" },
+      installer: { file: (v) => `unlocker-${v}-windows-x86-installer.exe`, ext: ".exe", meta: "GUI + CLI + Explorer 右键", metaKey: "meta_win_inst" },
       cli:       { file: (v) => `unlocker-${v}-windows-x86-cli.zip`, ext: ".zip", meta: "unlocker.exe + SKILL.md" },
-      portable:  { file: (v) => `unlocker-${v}-windows-x86-portable.zip`, ext: ".zip", meta: "免安装 · GUI + CLI" }
+      portable:  { file: (v) => `unlocker-${v}-windows-x86-portable.zip`, ext: ".zip", meta: "免安装 · GUI + CLI", metaKey: "meta_win_x86_port" }
     },
     quickCmd: (v) => `irm https://gh-proxy.com/https://github.com/${REPO}/releases/download/${v}/unlocker-${v}-windows-x86-cli.zip -OutFile unlocker.zip; Expand-Archive unlocker.zip -Force`
   },
@@ -65,9 +67,9 @@ const TARGETS = [
     label: "macOS Apple Silicon",
     shortLabel: "macOS (Apple Silicon M1–M4)",
     packages: {
-      installer: { file: (v) => `unlocker-${v}-macos-arm64.dmg`, ext: ".dmg", meta: "Unlocker.app + Finder 服务" },
+      installer: { file: (v) => `unlocker-${v}-macos-arm64.dmg`, ext: ".dmg", meta: "Unlocker.app + Finder 服务", metaKey: "meta_mac_inst" },
       cli:       { file: (v) => `unlocker-${v}-macos-arm64-cli.tar.gz`, ext: ".tar.gz", meta: "unlocker + SKILL.md" },
-      portable:  { file: (v) => `unlocker-${v}-macos-arm64-portable.tar.gz`, ext: ".tar.gz", meta: "免安装 · App + CLI" }
+      portable:  { file: (v) => `unlocker-${v}-macos-arm64-portable.tar.gz`, ext: ".tar.gz", meta: "免安装 · App + CLI", metaKey: "meta_mac_port" }
     },
     quickCmd: (v) => `curl -fsSL https://gh-proxy.com/https://github.com/${REPO}/releases/download/${v}/unlocker-${v}-macos-arm64-cli.tar.gz | tar -xz && ./unlocker "/path/to/locked"`
   },
@@ -78,9 +80,9 @@ const TARGETS = [
     label: "macOS Intel x64",
     shortLabel: "macOS (Intel x64)",
     packages: {
-      installer: { file: (v) => `unlocker-${v}-macos-x64.dmg`, ext: ".dmg", meta: "Unlocker.app + Finder 服务" },
+      installer: { file: (v) => `unlocker-${v}-macos-x64.dmg`, ext: ".dmg", meta: "Unlocker.app + Finder 服务", metaKey: "meta_mac_inst" },
       cli:       { file: (v) => `unlocker-${v}-macos-x64-cli.tar.gz`, ext: ".tar.gz", meta: "unlocker + SKILL.md" },
-      portable:  { file: (v) => `unlocker-${v}-macos-x64-portable.tar.gz`, ext: ".tar.gz", meta: "免安装 · App + CLI" }
+      portable:  { file: (v) => `unlocker-${v}-macos-x64-portable.tar.gz`, ext: ".tar.gz", meta: "免安装 · App + CLI", metaKey: "meta_mac_port" }
     },
     quickCmd: (v) => `curl -fsSL https://gh-proxy.com/https://github.com/${REPO}/releases/download/${v}/unlocker-${v}-macos-x64-cli.tar.gz | tar -xz && ./unlocker "/path/to/locked"`
   },
@@ -91,9 +93,9 @@ const TARGETS = [
     label: "Linux x64",
     shortLabel: "Linux x64 (x86_64)",
     packages: {
-      installer: { file: (v) => `unlocker-${v}-linux-x64.deb`, ext: ".deb", meta: "APT 安装包 + 桌面图标" },
+      installer: { file: (v) => `unlocker-${v}-linux-x64.deb`, ext: ".deb", meta: "APT 安装包 + 桌面图标", metaKey: "meta_lin_inst" },
       cli:       { file: (v) => `unlocker-${v}-linux-x64-cli.tar.gz`, ext: ".tar.gz", meta: "unlocker + SKILL.md" },
-      portable:  { file: (v) => `unlocker-${v}-linux-x64-portable.tar.gz`, ext: ".tar.gz", meta: "免安装 · GUI + CLI" }
+      portable:  { file: (v) => `unlocker-${v}-linux-x64-portable.tar.gz`, ext: ".tar.gz", meta: "免安装 · GUI + CLI", metaKey: "meta_lin_port" }
     },
     quickCmd: (v) => `curl -fsSL https://gh-proxy.com/https://github.com/${REPO}/releases/download/${v}/unlocker-${v}-linux-x64-cli.tar.gz | tar -xz && sudo ./unlocker "/mnt/busy"`
   },
@@ -104,9 +106,9 @@ const TARGETS = [
     label: "Linux ARM64",
     shortLabel: "Linux ARM64 (aarch64)",
     packages: {
-      installer: { file: (v) => `unlocker-${v}-linux-arm64.deb`, ext: ".deb", meta: "APT 安装包 + 桌面图标" },
+      installer: { file: (v) => `unlocker-${v}-linux-arm64.deb`, ext: ".deb", meta: "APT 安装包 + 桌面图标", metaKey: "meta_lin_inst" },
       cli:       { file: (v) => `unlocker-${v}-linux-arm64-cli.tar.gz`, ext: ".tar.gz", meta: "unlocker + SKILL.md" },
-      portable:  { file: (v) => `unlocker-${v}-linux-arm64-portable.tar.gz`, ext: ".tar.gz", meta: "免安装 · GUI + CLI" }
+      portable:  { file: (v) => `unlocker-${v}-linux-arm64-portable.tar.gz`, ext: ".tar.gz", meta: "免安装 · GUI + CLI", metaKey: "meta_lin_port" }
     },
     quickCmd: (v) => `curl -fsSL https://gh-proxy.com/https://github.com/${REPO}/releases/download/${v}/unlocker-${v}-linux-arm64-cli.tar.gz | tar -xz && sudo ./unlocker "/mnt/busy"`
   }
@@ -140,7 +142,35 @@ const I18N = {
     agent_eyebrow: "AI Agent 原生集成", agent_title: "开箱即用的 SKILL.md（消融实测 12/12）", agent_desc: "每个发行包均内置经过 5 组盲测消融优化的 SKILL.md，完整规范先只读扫描、孤立 MMF 升级、关键系统进程保护盾、结构化 --json 字段与 0/1/2/3 退出码协议。",
     agent_view_skill: "查看 /SKILL.md", agent_copy_cmd: "复制 Agent JSON 命令",
     footer_license: "MIT 开源协议",
-    detect_prefix: "已检测到当前设备：", detect_viewing: "，当前正浏览："
+    detect_prefix: "已检测到当前设备：", detect_viewing: "，当前正浏览：",
+    page_title: "Unlocker — 跨平台 Ring3 无损文件解锁引擎",
+    sl_win_x64: "Windows x64 (兼容 ARM64)", sl_win_x86: "Windows x86 (32位)",
+    meta_win_inst: "GUI + CLI + Explorer 右键", meta_win_port: "免安装 · GUI + CLI + 脚本", meta_win_x86_port: "免安装 · GUI + CLI",
+    meta_mac_inst: "Unlocker.app + Finder 服务", meta_mac_port: "免安装 · App + CLI",
+    meta_lin_inst: "APT 安装包 + 桌面图标", meta_lin_port: "免安装 · GUI + CLI",
+    dl_mirror_note: "下载链路已默认启用 gh-proxy.com 国内镜像加速；全平台 v1.0.0 CLI 版仅 116–176 KB，桌面安装包仅 96.9 KB–1.00 MB。",
+    bench_eyebrow: "Ring3 纯用户态实测", bench_title: "零内核驱动，速度反超驱动级工具 16 倍",
+    bench_desc: "无需安装 .sys 驱动、兼容 Windows 10/11 内存完整性（HVCI），却能在不杀进程的前提下攻克 Office Word OLE2 保护句柄。",
+    bw_head: "Windows Word .doc 解锁耗时对比 (ms，越短越好)", bw_tag: "WINWORD.EXE 本机实测",
+    bw_r1_n: "Unlocker (本项目 · Ring3)", bw_r1_v: "233 ms（引擎 170 ms）· 基准最快（不杀进程解锁 OLE2）",
+    bw_r2_v: "1084 ms（慢 4.7x · 仅检测不解锁）",
+    bw_r3_n: "LockHunter (Ring0 内核驱动)", bw_r3_v: "3783 ms（慢 16.2x · OLE2 需杀进程）",
+    bw_h1_t: "纯用户态零蓝屏风险", bw_h1_d: "不注入内核驱动（.sys），不与 HVCI 内核隔离或反作弊冲突；比带驱动的同类工具快 16 倍。",
+    bw_h2_t: "硬链接与跨架构无死角命中", bw_h2_d: "直接比对 NTFS 64 位文件索引号并穿透 32/64 位进程边界，哪怕硬链接、符号链接或 subst 虚拟盘占用也能一次查全。",
+    bl_head: "Linux 占用检测与无损解锁耗时对比 (ms，80+ 并发进程 8 次中位数)", bl_tag: "WSL Alpine 实测",
+    bl_r1_n: "Unlocker --fast (getdents64 + 零流扫描)", bl_r1_v: "6.90 ms (min 5.66 ms · 常规负载 6.28 ms)",
+    bl_r2_n: "Unlocker --deep (句柄 / 孤立 mmap / 不杀进程解锁)", bl_r2_v: "7.85 ms (80+ 进程) · 4.54 ms (常规) / 4.88 ms (目录) / 5.01 ms (解锁)",
+    bl_r3_v: "43.13 ms (慢 6.2x · 仅检测，-k 需杀进程)",
+    bl_r4_v: "108.08 ms (慢 15.7x · 仅检测不支持解锁)",
+    bl_h1_t: "不杀进程远程解锁", bl_h1_d: "通过 dup3(/dev/null) 与 munmap 在 5 ms 内释放持锁，宿主进程存活；不像 fuser -k 必须强杀。",
+    bl_h2_t: "穿透容器与内核服务盲点", bl_h2_d: "覆盖 Docker mnt 命名空间、overlay2、/proc/locks、Samba/NFS、LIO iSCSI、mdadm/LVM、Loop 与 Swap。",
+    bm_head: "macOS (Apple Silicon) 占用检测与 Mach 无损解锁耗时对比 (ms)", bm_tag: "macOS 26.6.2 arm64 实测",
+    bm_r1_n: "Unlocker --fast (libproc 快速检测)", bm_r1_v: "6.17 ms (min 3.57 ms · 比 lsof 快 3.9x)",
+    bm_r2_n: "Unlocker sudo 无损解锁 (宿主存活)", bm_r2_v: "8 ms (dup2(/dev/null)) / 69 ms (mach_vm_deallocate mmap)",
+    bm_r3_n: "Unlocker --deep (全进程 VM + dyld_shared_cache 跳过)", bm_r3_v: "25.52 ms (句柄) / 25.37 ms (孤立 mmap)",
+    bm_r4_n: "macOS 自带 lsof", bm_r4_v: "23.85 ms (仅检测，不支持无损解锁)",
+    bm_h1_t: "自动跳过系统共享缓存区", bm_h1_d: "--deep 自动识别 dyld_shared_cache 区域并跳过冗余解析，大幅压缩 Apple Silicon 全进程 VM 扫描耗时。",
+    bm_h2_t: "Mach 远程解锁 + 原生 AppKit", bm_h2_d: "通过 task_for_pid 注入 dup2(/dev/null) 与 mach_vm_deallocate 不杀进程释锁，搭配原生 Cocoa 界面与 Finder 快速操作。"
   },
   "zh-TW": {
     nav_home: "首頁", nav_download: "全平台下載", nav_engine: "多層引擎", nav_cli: "一句話 CLI", nav_agent: "AI Agent", nav_btn_dl: "下載",
@@ -169,7 +199,35 @@ const I18N = {
     agent_eyebrow: "AI Agent 原生整合", agent_title: "開箱即用的 SKILL.md（消融實測 12/12）", agent_desc: "內建經 5 組盲測消融最佳化的 SKILL.md，完整規範唯讀先查、孤立 MMF 升級、關鍵程序保護與 JSON 退出碼協議。",
     agent_view_skill: "檢視 /SKILL.md", agent_copy_cmd: "複製 Agent JSON 命令",
     footer_license: "MIT 開源授權",
-    detect_prefix: "已偵測目前裝置：", detect_viewing: "，目前檢視："
+    detect_prefix: "已偵測目前裝置：", detect_viewing: "，目前檢視：",
+    page_title: "Unlocker — 跨平台 Ring3 無損檔案解鎖引擎",
+    sl_win_x64: "Windows x64 (相容 ARM64)", sl_win_x86: "Windows x86 (32位元)",
+    meta_win_inst: "GUI + CLI + Explorer 右鍵", meta_win_port: "免安裝 · GUI + CLI + 腳本", meta_win_x86_port: "免安裝 · GUI + CLI",
+    meta_mac_inst: "Unlocker.app + Finder 服務", meta_mac_port: "免安裝 · App + CLI",
+    meta_lin_inst: "APT 安裝包 + 桌面圖示", meta_lin_port: "免安裝 · GUI + CLI",
+    dl_mirror_note: "下載連結已預設啟用 gh-proxy.com 鏡像加速；全平台 v1.0.0 CLI 版僅 116–176 KB，桌面安裝包僅 96.9 KB–1.00 MB。",
+    bench_eyebrow: "Ring3 純使用者態實測", bench_title: "零核心驅動，速度反超驅動級工具 16 倍",
+    bench_desc: "無需安裝 .sys 驅動、相容 Windows 10/11 記憶體完整性（HVCI），卻能在不殺程序的前提下攻克 Office Word OLE2 保護控制代碼。",
+    bw_head: "Windows Word .doc 解鎖耗時對比 (ms，越短越好)", bw_tag: "WINWORD.EXE 本機實測",
+    bw_r1_n: "Unlocker (本專案 · Ring3)", bw_r1_v: "233 ms（引擎 170 ms）· 基準最快（不殺程序解鎖 OLE2）",
+    bw_r2_v: "1084 ms（慢 4.7x · 僅檢測不解鎖）",
+    bw_r3_n: "LockHunter (Ring0 核心驅動)", bw_r3_v: "3783 ms（慢 16.2x · OLE2 需殺程序）",
+    bw_h1_t: "純使用者態零藍屏風險", bw_h1_d: "不注入核心驅動（.sys），不與 HVCI 核心隔離或反作弊衝突；比帶驅動的同類工具快 16 倍。",
+    bw_h2_t: "硬連結與跨架構無死角命中", bw_h2_d: "直接比對 NTFS 64 位元檔案索引號並穿透 32/64 位元程序邊界，哪怕硬連結、符號連結或 subst 虛擬磁碟佔用也能一次查全。",
+    bl_head: "Linux 佔用檢測與無損解鎖耗時對比 (ms，80+ 並行程序 8 次中位數)", bl_tag: "WSL Alpine 實測",
+    bl_r1_n: "Unlocker --fast (getdents64 + 零串流掃描)", bl_r1_v: "6.90 ms (min 5.66 ms · 常規負載 6.28 ms)",
+    bl_r2_n: "Unlocker --deep (控制代碼 / 孤立 mmap / 不殺程序解鎖)", bl_r2_v: "7.85 ms (80+ 程序) · 4.54 ms (常規) / 4.88 ms (目錄) / 5.01 ms (解鎖)",
+    bl_r3_v: "43.13 ms (慢 6.2x · 僅檢測，-k 需殺程序)",
+    bl_r4_v: "108.08 ms (慢 15.7x · 僅檢測不支援解鎖)",
+    bl_h1_t: "不殺程序遠端解鎖", bl_h1_d: "透過 dup3(/dev/null) 與 munmap 在 5 ms 內釋放持鎖，宿主程序存活；不像 fuser -k 必須強殺。",
+    bl_h2_t: "穿透容器與核心服務盲點", bl_h2_d: "涵蓋 Docker mnt 命名空間、overlay2、/proc/locks、Samba/NFS、LIO iSCSI、mdadm/LVM、Loop 與 Swap。",
+    bm_head: "macOS (Apple Silicon) 佔用檢測與 Mach 無損解鎖耗時對比 (ms)", bm_tag: "macOS 26.6.2 arm64 實測",
+    bm_r1_n: "Unlocker --fast (libproc 快速檢測)", bm_r1_v: "6.17 ms (min 3.57 ms · 比 lsof 快 3.9x)",
+    bm_r2_n: "Unlocker sudo 無損解鎖 (宿主存活)", bm_r2_v: "8 ms (dup2(/dev/null)) / 69 ms (mach_vm_deallocate mmap)",
+    bm_r3_n: "Unlocker --deep (全程序 VM + dyld_shared_cache 跳過)", bm_r3_v: "25.52 ms (控制代碼) / 25.37 ms (孤立 mmap)",
+    bm_r4_n: "macOS 內建 lsof", bm_r4_v: "23.85 ms (僅檢測，不支援無損解鎖)",
+    bm_h1_t: "自動跳過系統共享快取區", bm_h1_d: "--deep 自動辨識 dyld_shared_cache 區域並跳過冗餘解析，大幅壓縮 Apple Silicon 全程序 VM 掃描耗時。",
+    bm_h2_t: "Mach 遠端解鎖 + 原生 AppKit", bm_h2_d: "透過 task_for_pid 注入 dup2(/dev/null) 與 mach_vm_deallocate 不殺程序釋鎖，搭配原生 Cocoa 介面與 Finder 快速操作。"
   },
   "en": {
     nav_home: "Home", nav_download: "Downloads", nav_engine: "Engine", nav_cli: "One-Liner CLI", nav_agent: "AI Agent", nav_btn_dl: "Download",
@@ -198,7 +256,35 @@ const I18N = {
     agent_eyebrow: "AI Agent Native", agent_title: "Ablation-Verified SKILL.md (12/12 Score)", agent_desc: "Every release ships with a 5-arm ablation-tested SKILL.md defining read-only-first guardrails, orphan MMF escalation, critical-process protection, and JSON exit codes.",
     agent_view_skill: "Open /SKILL.md", agent_copy_cmd: "Copy Agent JSON Command",
     footer_license: "MIT License",
-    detect_prefix: "Detected device: ", detect_viewing: " · Viewing: "
+    detect_prefix: "Detected device: ", detect_viewing: " · Viewing: ",
+    page_title: "Unlocker — Cross-Platform Ring3 Non-Destructive File Unlocker",
+    sl_win_x64: "Windows x64 (ARM64 compatible)", sl_win_x86: "Windows x86 (32-bit)",
+    meta_win_inst: "GUI + CLI + Explorer menu", meta_win_port: "Zero-install · GUI + CLI + Scripts", meta_win_x86_port: "Zero-install · GUI + CLI",
+    meta_mac_inst: "Unlocker.app + Finder Service", meta_mac_port: "Zero-install · App + CLI",
+    meta_lin_inst: "APT package + Desktop entry", meta_lin_port: "Zero-install · GUI + CLI",
+    dl_mirror_note: "Downloads use gh-proxy.com mirror acceleration by default; v1.0.0 CLI binaries are 116–176 KB and desktop installers are 96.9 KB–1.00 MB.",
+    bench_eyebrow: "Ring3 User-Mode Benchmarks", bench_title: "Zero Kernel Drivers — 16× Faster Than Driver-Based Tools",
+    bench_desc: "No .sys kernel driver required and fully compatible with Windows 10/11 Memory Integrity (HVCI), while still breaking Office Word OLE2 protected handles without killing the app.",
+    bw_head: "Windows Word .doc Unlock Latency (ms, lower is better)", bw_tag: "WINWORD.EXE Benchmark",
+    bw_r1_n: "Unlocker (This Project · Ring3)", bw_r1_v: "233 ms (engine 170 ms) · Fastest (OLE2 without killing Word)",
+    bw_r2_v: "1084 ms (4.7x slower · inspect only)",
+    bw_r3_n: "LockHunter (Ring0 Kernel Driver)", bw_r3_v: "3783 ms (16.2x slower · must kill Word for OLE2)",
+    bw_h1_t: "Pure User-Mode, Zero BSOD Risk", bw_h1_d: "Injects no kernel driver (.sys), never conflicts with HVCI or anti-cheat, and runs 16× faster than driver-based tools.",
+    bw_h2_t: "Hardlinks & Cross-Arch Coverage", bw_h2_d: "Matches NTFS 64-bit FileIndex64 directly across 32/64-bit boundaries, catching hardlinks, symlinks, and subst drives in one pass.",
+    bl_head: "Linux Inspection & Non-Destructive Unlock Latency (ms, median of 8 runs, 80+ procs)", bl_tag: "WSL Alpine Benchmark",
+    bl_r1_n: "Unlocker --fast (getdents64 + zero-stream scan)", bl_r1_v: "6.90 ms (min 5.66 ms · 6.28 ms typical)",
+    bl_r2_n: "Unlocker --deep (FD / orphan mmap / keep-alive unlock)", bl_r2_v: "7.85 ms (80+ procs) · 4.54 ms (typical) / 4.88 ms (dir) / 5.01 ms (unlock)",
+    bl_r3_v: "43.13 ms (6.2x slower · inspect only, -k kills process)",
+    bl_r4_v: "108.08 ms (15.7x slower · inspect only, no unlock)",
+    bl_h1_t: "Remote Unlock Without Killing", bl_h1_d: "Releases locks in under 5 ms via dup3(/dev/null) and munmap while keeping the host alive, unlike fuser -k.",
+    bl_h2_t: "Containers, Mounts & Kernel Locks", bl_h2_d: "Covers Docker mnt namespaces, overlay2, /proc/locks, Samba/NFS, LIO iSCSI, mdadm/LVM, Loop, and Swap.",
+    bm_head: "macOS (Apple Silicon) Inspection & Mach Unlock Latency (ms)", bm_tag: "macOS 26.6.2 arm64",
+    bm_r1_n: "Unlocker --fast (libproc fast scan)", bm_r1_v: "6.17 ms (min 3.57 ms · 3.9x faster than lsof)",
+    bm_r2_n: "Unlocker sudo Unlock (Host Alive)", bm_r2_v: "8 ms (dup2(/dev/null)) / 69 ms (mach_vm_deallocate mmap)",
+    bm_r3_n: "Unlocker --deep (Full VM + dyld_shared_cache skip)", bm_r3_v: "25.52 ms (FD) / 25.37 ms (orphan mmap)",
+    bm_r4_n: "macOS built-in lsof", bm_r4_v: "23.85 ms (inspect only, no unlock)",
+    bm_h1_t: "Automatic dyld_shared_cache Skip", bm_h1_d: "--deep detects dyld_shared_cache regions and skips redundant parsing, sharply cutting Apple Silicon VM scan latency.",
+    bm_h2_t: "Mach Remote Unlock + Native AppKit", bm_h2_d: "Uses task_for_pid with dup2(/dev/null) and mach_vm_deallocate to unlock without killing apps, paired with native Cocoa UI & Finder Quick Actions."
   },
   "ja": {
     nav_home: "ホーム", nav_download: "ダウンロード", nav_engine: "エンジン", nav_cli: "ワンライナー", nav_agent: "AI Agent", nav_btn_dl: "ダウンロード",
@@ -227,7 +313,35 @@ const I18N = {
     agent_eyebrow: "AI Agent 対応", agent_title: "アブレーション検証済み SKILL.md (12/12)", agent_desc: "読取先行・孤立 MMF エスカレーション・重要プロセス保護・JSON 終了コードを厳密に定義。",
     agent_view_skill: "/SKILL.md を開く", agent_copy_cmd: "Agent JSON コマンドをコピー",
     footer_license: "MIT ライセンス",
-    detect_prefix: "検出されたデバイス：", detect_viewing: " · 表示中："
+    detect_prefix: "検出されたデバイス：", detect_viewing: " · 表示中：",
+    page_title: "Unlocker — クロスプラットフォーム Ring3 非破壊ファイル解除エンジン",
+    sl_win_x64: "Windows x64 (ARM64 互換)", sl_win_x86: "Windows x86 (32-bit)",
+    meta_win_inst: "GUI + CLI + Explorer 右クリック", meta_win_port: "インストール不要 · GUI + CLI + スクリプト", meta_win_x86_port: "インストール不要 · GUI + CLI",
+    meta_mac_inst: "Unlocker.app + Finder サービス", meta_mac_port: "インストール不要 · App + CLI",
+    meta_lin_inst: "APT パッケージ + デスクトップ", meta_lin_port: "インストール不要 · GUI + CLI",
+    dl_mirror_note: "ダウンロードは標準で gh-proxy.com ミラー高速化を使用。v1.0.0 CLI 版は 116–176 KB、デスクトップインストーラーは 96.9 KB–1.00 MB です。",
+    bench_eyebrow: "Ring3 ユーザー空間ベンチマーク", bench_title: "ドライバ不要でドライバ型ツールより 16 倍高速",
+    bench_desc: ".sys カーネルドライバ不要で Windows 10/11 メモリ整合性 (HVCI) に対応しつつ、Word を落とさず OLE2 保護ハンドルを解除できます。",
+    bw_head: "Windows Word .doc 解除レイテンシ比較 (ms・短いほど高速)", bw_tag: "WINWORD.EXE 実測",
+    bw_r1_n: "Unlocker (本ツール · Ring3)", bw_r1_v: "233 ms（エンジン 170 ms）· 最速（Word 非終了で OLE2 解除）",
+    bw_r2_v: "1084 ms（4.7x 低速 · 検出のみ）",
+    bw_r3_n: "LockHunter (Ring0 カーネルドライバ)", bw_r3_v: "3783 ms（16.2x 低速 · OLE2 は強制終了が必要）",
+    bw_h1_t: "純ユーザー空間・BSOD リスクゼロ", bw_h1_d: "カーネルドライバ (.sys) を注入せず HVCI やアンチチートと競合しません。ドライバ型ツールより 16 倍高速です。",
+    bw_h2_t: "ハードリンク & 越境アーキテクチャ対応", bw_h2_d: "NTFS 64-bit FileIndex64 を直接照合し 32/64-bit 境界を越えて検出。ハードリンクや subst 仮想ドライブも一度に特定します。",
+    bl_head: "Linux 検出・非破壊解除レイテンシ比較 (ms・80+ 並行プロセス 8 回中央値)", bl_tag: "WSL Alpine 実測",
+    bl_r1_n: "Unlocker --fast (getdents64 + ゼロストリーム)", bl_r1_v: "6.90 ms (min 5.66 ms · 通常 6.28 ms)",
+    bl_r2_n: "Unlocker --deep (FD / 孤立 mmap / 非終了解除)", bl_r2_v: "7.85 ms (80+ プロセス) · 4.54 ms (通常) / 4.88 ms (フォルダ) / 5.01 ms (解除)",
+    bl_r3_v: "43.13 ms (6.2x 低速 · 検出のみ、-k は強制終了)",
+    bl_r4_v: "108.08 ms (15.7x 低速 · 検出のみ・解除不可)",
+    bl_h1_t: "プロセスを落とさずリモート解除", bl_h1_d: "dup3(/dev/null) と munmap で 5 ms 以内にロックを解放し、ホストプロセスを維持します（fuser -k と異なり強制終了不要）。",
+    bl_h2_t: "コンテナとカーネル領域の死角を網羅", bl_h2_d: "Docker mnt 名前空間、overlay2、/proc/locks、Samba/NFS、LIO iSCSI、mdadm/LVM、Loop、Swap に対応。",
+    bm_head: "macOS (Apple Silicon) 検出・Mach 非破壊解除比較 (ms)", bm_tag: "macOS 26.6.2 arm64 実測",
+    bm_r1_n: "Unlocker --fast (libproc 高速検出)", bm_r1_v: "6.17 ms (min 3.57 ms · lsof より 3.9x 高速)",
+    bm_r2_n: "Unlocker sudo 非破壊解除 (ホスト維持)", bm_r2_v: "8 ms (dup2(/dev/null)) / 69 ms (mach_vm_deallocate mmap)",
+    bm_r3_n: "Unlocker --deep (全 VM + dyld_shared_cache スキップ)", bm_r3_v: "25.52 ms (FD) / 25.37 ms (孤立 mmap)",
+    bm_r4_n: "macOS 標準 lsof", bm_r4_v: "23.85 ms (検出のみ・非破壊解除不可)",
+    bm_h1_t: "システム共有キャッシュを自動スキップ", bm_h1_d: "--deep が dyld_shared_cache 領域を自動識別して冗長な解析を省き、Apple Silicon の全プロセス VM スキャンを大幅に短縮します。",
+    bm_h2_t: "Mach リモート解除 + ネイティブ AppKit", bm_h2_d: "task_for_pid 経由で dup2(/dev/null) と mach_vm_deallocate を実行し、ネイティブ Cocoa UI と Finder クイックアクションを提供します。"
   },
   "ko": {
     nav_home: "홈", nav_download: "다운로드", nav_engine: "엔진", nav_cli: "원라이너 CLI", nav_agent: "AI Agent", nav_btn_dl: "다운로드",
@@ -256,7 +370,35 @@ const I18N = {
     agent_eyebrow: "AI Agent 네이티브", agent_title: "검증 완료된 SKILL.md (12/12)", agent_desc: "읽기 선행, 고아 MMF 승격, 핵심 프로세스 보호 및 JSON 종료 코드 규약을 내장했습니다.",
     agent_view_skill: "/SKILL.md 열기", agent_copy_cmd: "Agent JSON 명령 복사",
     footer_license: "MIT 라이선스",
-    detect_prefix: "감지된 기기: ", detect_viewing: " · 선택됨: "
+    detect_prefix: "감지된 기기: ", detect_viewing: " · 선택됨: ",
+    page_title: "Unlocker — 크로스플랫폼 Ring3 무손실 파일 잠금 해제 엔진",
+    sl_win_x64: "Windows x64 (ARM64 호환)", sl_win_x86: "Windows x86 (32비트)",
+    meta_win_inst: "GUI + CLI + 탐색기 우클릭", meta_win_port: "무설치 · GUI + CLI + 스크립트", meta_win_x86_port: "무설치 · GUI + CLI",
+    meta_mac_inst: "Unlocker.app + Finder 서비스", meta_mac_port: "무설치 · App + CLI",
+    meta_lin_inst: "APT 패키지 + 데스크톱 아이콘", meta_lin_port: "무설치 · GUI + CLI",
+    dl_mirror_note: "다운로드는 기본적으로 gh-proxy.com 미러 가속을 사용합니다. v1.0.0 CLI는 116–176 KB, 데스크톱 설치 파일은 96.9 KB–1.00 MB입니다.",
+    bench_eyebrow: "Ring3 사용자 모드 실측", bench_title: "커널 드라이버 없이 드라이버 기반 도구보다 16배 빠름",
+    bench_desc: ".sys 커널 드라이버 없이 Windows 10/11 메모리 무결성(HVCI)과 완벽히 호환되며, 프로세스를 종료하지 않고 Office Word OLE2 보호 핸들을 해제합니다.",
+    bw_head: "Windows Word .doc 잠금 해제 지연 시간 비교 (ms, 낮을수록 빠름)", bw_tag: "WINWORD.EXE 실측",
+    bw_r1_n: "Unlocker (본 프로젝트 · Ring3)", bw_r1_v: "233 ms (엔진 170 ms) · 최고 속도 (Word 종료 없이 OLE2 해제)",
+    bw_r2_v: "1084 ms (4.7x 느림 · 검사만 가능)",
+    bw_r3_n: "LockHunter (Ring0 커널 드라이버)", bw_r3_v: "3783 ms (16.2x 느림 · OLE2 해제 시 종료 필요)",
+    bw_h1_t: "순수 사용자 모드, 블루스크린 위험 제로", bw_h1_d: "커널 드라이버(.sys)를 주입하지 않아 HVCI 및 안티치트와 충돌하지 않으며, 드라이버 기반 도구보다 16배 빠릅니다.",
+    bw_h2_t: "하드링크 및 크로스 아키텍처 완벽 탐지", bw_h2_d: "NTFS 64비트 FileIndex64를 직접 비교하고 32/64비트 경계를 넘어 하드링크, 심볼릭 링크, subst 가상 드라이브까지 한 번에 찾습니다.",
+    bl_head: "Linux 탐지 및 무손실 해제 지연 비교 (ms, 80+ 동시 프로세스 8회 중앙값)", bl_tag: "WSL Alpine 실측",
+    bl_r1_n: "Unlocker --fast (getdents64 + 제로 스트림)", bl_r1_v: "6.90 ms (최소 5.66 ms · 일반 부하 6.28 ms)",
+    bl_r2_n: "Unlocker --deep (FD / 고아 mmap / 무종료 해제)", bl_r2_v: "7.85 ms (80+ 프로세스) · 4.54 ms (일반) / 4.88 ms (폴더) / 5.01 ms (해제)",
+    bl_r3_v: "43.13 ms (6.2x 느림 · 검사 전용, -k는 강제 종료)",
+    bl_r4_v: "108.08 ms (15.7x 느림 · 검사 전용, 해제 불가)",
+    bl_h1_t: "프로세스 종료 없는 원격 해제", bl_h1_d: "dup3(/dev/null) 및 munmap으로 5 ms 이내에 잠금을 해제하고 호스트 프로세스를 유지합니다(fuser -k와 달리 강제 종료 불필요).",
+    bl_h2_t: "컨테이너와 커널 서비스 사각지대 돌파", bl_h2_d: "Docker mnt 네임스페이스, overlay2, /proc/locks, Samba/NFS, LIO iSCSI, mdadm/LVM, Loop, Swap을 모두 지원합니다.",
+    bm_head: "macOS (Apple Silicon) 탐지 및 Mach 무손실 해제 비교 (ms)", bm_tag: "macOS 26.6.2 arm64 실측",
+    bm_r1_n: "Unlocker --fast (libproc 고속 탐지)", bm_r1_v: "6.17 ms (최소 3.57 ms · lsof보다 3.9x 빠름)",
+    bm_r2_n: "Unlocker sudo 무손실 해제 (호스트 유지)", bm_r2_v: "8 ms (dup2(/dev/null)) / 69 ms (mach_vm_deallocate mmap)",
+    bm_r3_n: "Unlocker --deep (전체 VM + dyld_shared_cache 건너뜀)", bm_r3_v: "25.52 ms (FD) / 25.37 ms (고아 mmap)",
+    bm_r4_n: "macOS 기본 lsof", bm_r4_v: "23.85 ms (검사 전용, 무손실 해제 미지원)",
+    bm_h1_t: "시스템 공유 캐시 자동 건너뛰기", bm_h1_d: "--deep가 dyld_shared_cache 영역을 자동 식별해 중복 파싱을 생략하므로 Apple Silicon 전체 VM 스캔 시간이 크게 단축됩니다.",
+    bm_h2_t: "Mach 원격 해제 + 네이티브 AppKit", bm_h2_d: "task_for_pid로 dup2(/dev/null) 및 mach_vm_deallocate를 실행해 앱 종료 없이 잠금을 풀며, 네이티브 Cocoa UI와 Finder 빠른 동작을 제공합니다."
   },
   "es": {
     nav_home: "Inicio", nav_download: "Descargas", nav_engine: "Motor", nav_cli: "CLI", nav_agent: "AI Agent", nav_btn_dl: "Descargar",
@@ -285,7 +427,35 @@ const I18N = {
     agent_eyebrow: "Agentes IA", agent_title: "SKILL.md verificado (12/12)", agent_desc: "Incluye reglas de inspección previa, escalado MMF, protección de procesos críticos y protocolo JSON.",
     agent_view_skill: "Ver /SKILL.md", agent_copy_cmd: "Copiar comando JSON",
     footer_license: "Licencia MIT",
-    detect_prefix: "Equipo detectado: ", detect_viewing: " · Viendo: "
+    detect_prefix: "Equipo detectado: ", detect_viewing: " · Viendo: ",
+    page_title: "Unlocker — Motor Ring3 Multiplataforma de Desbloqueo Sin Pérdidas",
+    sl_win_x64: "Windows x64 (compatible con ARM64)", sl_win_x86: "Windows x86 (32 bits)",
+    meta_win_inst: "GUI + CLI + Menú Explorer", meta_win_port: "Sin instalación · GUI + CLI + Scripts", meta_win_x86_port: "Sin instalación · GUI + CLI",
+    meta_mac_inst: "Unlocker.app + Servicio Finder", meta_mac_port: "Sin instalación · App + CLI",
+    meta_lin_inst: "Paquete APT + Acceso directo", meta_lin_port: "Sin instalación · GUI + CLI",
+    dl_mirror_note: "Las descargas usan el espejo gh-proxy.com por defecto; los binarios CLI v1.0.0 ocupan 116–176 KB y los instaladores de escritorio 96.9 KB–1.00 MB.",
+    bench_eyebrow: "Pruebas en Modo Usuario (Ring3)", bench_title: "Sin Drivers de Kernel — 16× Más Rápido que Herramientas con Driver",
+    bench_desc: "No requiere driver .sys y es compatible con la Integridad de Memoria (HVCI) de Windows 10/11, liberando handles OLE2 protegidos de Word sin cerrar la aplicación.",
+    bw_head: "Latencia al desbloquear Word .doc en Windows (ms, menor es mejor)", bw_tag: "Prueba WINWORD.EXE",
+    bw_r1_n: "Unlocker (Este proyecto · Ring3)", bw_r1_v: "233 ms (motor 170 ms) · El más rápido (OLE2 sin cerrar Word)",
+    bw_r2_v: "1084 ms (4.7x más lento · solo inspecciona)",
+    bw_r3_n: "LockHunter (Driver Ring0)", bw_r3_v: "3783 ms (16.2x más lento · requiere matar Word para OLE2)",
+    bw_h1_t: "Modo Usuario Puro, Cero Riesgo de BSOD", bw_h1_d: "No instala drivers (.sys), nunca entra en conflicto con HVCI ni antitrampas y es 16× más rápido que herramientas con driver.",
+    bw_h2_t: "Enlaces Duros y Cobertura Multi-Arquitectura", bw_h2_d: "Compara FileIndex64 de NTFS directamente entre procesos de 32 y 64 bits, detectando enlaces duros, simbólicos y unidades subst en una pasada.",
+    bl_head: "Detección y Desbloqueo en Linux (ms, mediana de 8 pruebas, 80+ procesos)", bl_tag: "Prueba WSL Alpine",
+    bl_r1_n: "Unlocker --fast (getdents64 + sin flujos)", bl_r1_v: "6.90 ms (mín. 5.66 ms · 6.28 ms habitual)",
+    bl_r2_n: "Unlocker --deep (FD / mmap huérfano / sin matar)", bl_r2_v: "7.85 ms (80+ procs) · 4.54 ms (habitual) / 4.88 ms (dir) / 5.01 ms (desbloqueo)",
+    bl_r3_v: "43.13 ms (6.2x más lento · solo inspecciona, -k mata el proceso)",
+    bl_r4_v: "108.08 ms (15.7x más lento · solo inspecciona)",
+    bl_h1_t: "Desbloqueo Remoto Sin Matar Procesos", bl_h1_d: "Libera bloqueos en menos de 5 ms mediante dup3(/dev/null) y munmap manteniendo vivo el proceso anfitrión, a diferencia de fuser -k.",
+    bl_h2_t: "Contenedores, Montajes y Bloqueos de Kernel", bl_h2_d: "Cubre espacios de nombres Docker mnt, overlay2, /proc/locks, Samba/NFS, LIO iSCSI, mdadm/LVM, Loop y Swap.",
+    bm_head: "Detección y Desbloqueo Mach en macOS Apple Silicon (ms)", bm_tag: "macOS 26.6.2 arm64",
+    bm_r1_n: "Unlocker --fast (escaneo rápido libproc)", bm_r1_v: "6.17 ms (mín. 3.57 ms · 3.9x más rápido que lsof)",
+    bm_r2_n: "Unlocker sudo sin matar (anfitrión vivo)", bm_r2_v: "8 ms (dup2(/dev/null)) / 69 ms (mach_vm_deallocate mmap)",
+    bm_r3_n: "Unlocker --deep (VM completa + omisión dyld_shared_cache)", bm_r3_v: "25.52 ms (FD) / 25.37 ms (mmap huérfano)",
+    bm_r4_n: "lsof integrado en macOS", bm_r4_v: "23.85 ms (solo inspecciona, sin desbloqueo)",
+    bm_h1_t: "Omisión Automática de dyld_shared_cache", bm_h1_d: "--deep detecta regiones dyld_shared_cache y omite análisis redundantes, reduciendo drásticamente el escaneo de VM en Apple Silicon.",
+    bm_h2_t: "Desbloqueo Mach + AppKit Nativo", bm_h2_d: "Usa task_for_pid con dup2(/dev/null) y mach_vm_deallocate para desbloquear sin cerrar apps, junto con UI Cocoa nativa y Acciones Rápidas de Finder."
   },
   "de": {
     nav_home: "Start", nav_download: "Downloads", nav_engine: "Engine", nav_cli: "CLI", nav_agent: "AI Agent", nav_btn_dl: "Download",
@@ -314,7 +484,35 @@ const I18N = {
     agent_eyebrow: "AI Agent Native", agent_title: "Ablationsgeprüftes SKILL.md (12/12)", agent_desc: "Enthält klare Leitplanken für Vorab-Scans, MMF-Eskalation, Systemprozess-Schutz und JSON-Exit-Codes.",
     agent_view_skill: "/SKILL.md öffnen", agent_copy_cmd: "Agent-JSON-Befehl kopieren",
     footer_license: "MIT-Lizenz",
-    detect_prefix: "Erkanntes Gerät: ", detect_viewing: " · Gewählt: "
+    detect_prefix: "Erkanntes Gerät: ", detect_viewing: " · Gewählt: ",
+    page_title: "Unlocker — Plattformübergreifende Ring3-Dateientsperrung",
+    sl_win_x64: "Windows x64 (ARM64-kompatibel)", sl_win_x86: "Windows x86 (32-Bit)",
+    meta_win_inst: "GUI + CLI + Explorer-Kontextmenü", meta_win_port: "Ohne Installation · GUI + CLI + Skripte", meta_win_x86_port: "Ohne Installation · GUI + CLI",
+    meta_mac_inst: "Unlocker.app + Finder-Dienst", meta_mac_port: "Ohne Installation · App + CLI",
+    meta_lin_inst: "APT-Paket + Desktop-Symbol", meta_lin_port: "Ohne Installation · GUI + CLI",
+    dl_mirror_note: "Downloads nutzen standardmäßig gh-proxy.com zur Beschleunigung; v1.0.0 CLI-Binaries sind 116–176 KB und Desktop-Installer 96.9 KB–1.00 MB groß.",
+    bench_eyebrow: "Ring3 User-Mode-Benchmarks", bench_title: "Ohne Kernel-Treiber — 16× Schneller als Treiber-Tools",
+    bench_desc: "Kein .sys-Treiber nötig und voll kompatibel mit Windows 10/11 Speicher-Integrität (HVCI) — entsperrt dennoch geschützte Word-OLE2-Handles ohne App-Neustart.",
+    bw_head: "Windows Word .doc Entsperr-Latenz (ms, niedriger ist besser)", bw_tag: "WINWORD.EXE Benchmark",
+    bw_r1_n: "Unlocker (Dieses Projekt · Ring3)", bw_r1_v: "233 ms (Engine 170 ms) · Am schnellsten (OLE2 ohne Word-Kill)",
+    bw_r2_v: "1084 ms (4.7x langsamer · nur Prüfung)",
+    bw_r3_n: "LockHunter (Ring0 Kernel-Treiber)", bw_r3_v: "3783 ms (16.2x langsamer · muss Word für OLE2 beenden)",
+    bw_h1_t: "Reiner User-Mode, Null Bluescreen-Risiko", bw_h1_d: "Lädt keinen Kernel-Treiber (.sys), stört weder HVCI noch Anti-Cheat und arbeitet 16× schneller als Treiber-Tools.",
+    bw_h2_t: "Hardlinks & Cross-Arch-Abdeckung", bw_h2_d: "Gleicht NTFS FileIndex64 direkt über 32/64-Bit-Grenzen ab und findet Hardlinks, Symlinks und subst-Laufwerke in einem Durchgang.",
+    bl_head: "Linux Prüfung & Verlustfreie Entsperrung (ms, Median aus 8 Läufen, 80+ Prozesse)", bl_tag: "WSL Alpine Benchmark",
+    bl_r1_n: "Unlocker --fast (getdents64 + Null-Stream)", bl_r1_v: "6.90 ms (min. 5.66 ms · 6.28 ms normal)",
+    bl_r2_n: "Unlocker --deep (FD / verwaistes mmap / Host bleibt aktiv)", bl_r2_v: "7.85 ms (80+ Proz.) · 4.54 ms (normal) / 4.88 ms (Ordner) / 5.01 ms (Entsperren)",
+    bl_r3_v: "43.13 ms (6.2x langsamer · nur Prüfung, -k beendet Prozess)",
+    bl_r4_v: "108.08 ms (15.7x langsamer · nur Prüfung, keine Entsperrung)",
+    bl_h1_t: "Remote-Entsperrung ohne Prozess-Kill", bl_h1_d: "Löst Sperren in unter 5 ms per dup3(/dev/null) und munmap, während der Host-Prozess weiterläuft (anders als fuser -k).",
+    bl_h2_t: "Container, Mounts & Kernel-Sperren", bl_h2_d: "Deckt Docker-mnt-Namespaces, overlay2, /proc/locks, Samba/NFS, LIO iSCSI, mdadm/LVM, Loop und Swap ab.",
+    bm_head: "macOS (Apple Silicon) Prüfung & Mach-Entsperrung (ms)", bm_tag: "macOS 26.6.2 arm64",
+    bm_r1_n: "Unlocker --fast (libproc Schnellscan)", bm_r1_v: "6.17 ms (min. 3.57 ms · 3.9x schneller als lsof)",
+    bm_r2_n: "Unlocker sudo Entsperrung (Host aktiv)", bm_r2_v: "8 ms (dup2(/dev/null)) / 69 ms (mach_vm_deallocate mmap)",
+    bm_r3_n: "Unlocker --deep (Volle VM + dyld_shared_cache-Skip)", bm_r3_v: "25.52 ms (FD) / 25.37 ms (verwaistes mmap)",
+    bm_r4_n: "macOS integriertes lsof", bm_r4_v: "23.85 ms (nur Prüfung, keine Entsperrung)",
+    bm_h1_t: "Automatisches dyld_shared_cache-Überspringen", bm_h1_d: "--deep erkennt dyld_shared_cache-Bereiche und überspringt redundante Analysen, was den Apple-Silicon-VM-Scan stark beschleunigt.",
+    bm_h2_t: "Mach Remote-Entsperrung + Natives AppKit", bm_h2_d: "Nutzt task_for_pid mit dup2(/dev/null) und mach_vm_deallocate ohne App-Abbruch, kombiniert mit nativer Cocoa-UI & Finder-Schnellaktionen."
   }
 };
 
@@ -450,6 +648,7 @@ function renderLangDropdown() {
 
 function renderI18n() {
   document.documentElement.lang = currentLang;
+  document.title = t("page_title");
   document.querySelectorAll("[data-i18n]").forEach((el) => {
     const key = el.getAttribute("data-i18n");
     if (key) el.textContent = t(key);
@@ -480,7 +679,7 @@ function renderPopover() {
       <button type="button" class="pop-item ${isSel ? "selected" : ""}" data-target-id="${item.id}">
         <span class="pop-item-left">
           <span class="pop-os-icon">${OS_ICONS[item.os]}</span>
-          <span>${item.shortLabel}</span>
+          <span>${item.shortLabelKey ? t(item.shortLabelKey) : item.shortLabel}</span>
         </span>
         ${isCur ? `<span class="pop-badge-cur">${t("cur_device")}</span>` : '<span class="pop-chevron">›</span>'}
       </button>
@@ -563,7 +762,7 @@ function renderDownloadMatrix() {
         </div>
         <p class="pkg-desc">${c.desc}</p>
         <div class="pkg-meta">
-          <span>${c.pkg.meta}</span>
+          <span>${c.pkg.metaKey ? t(c.pkg.metaKey) : c.pkg.meta}</span>
           <span class="mono">${RELEASE_VERSION}${sz}</span>
         </div>
         <a class="pkg-btn" href="${downloadUrl(fn)}" target="_blank" rel="noopener">

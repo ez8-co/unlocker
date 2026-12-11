@@ -237,8 +237,8 @@
           <pre id="quickInstallCode" class="code-line"></pre>
         </div>
 
-        <p style="margin-top: 12px; font-size: 13px; color: var(--muted); text-align: center;">
-          下载链路已默认启用 <code>gh-proxy.com</code> 国内镜像加速；全平台 <code>v1.0.0</code> CLI 版仅 116–176 KB，桌面安装包仅 96.9 KB–1.00 MB。
+        <p style="margin-top: 12px; font-size: 13px; color: var(--muted); text-align: center;" data-i18n="dl_mirror_note">
+          下载链路已默认启用 gh-proxy.com 国内镜像加速；全平台 v1.0.0 CLI 版仅 116–176 KB，桌面安装包仅 96.9 KB–1.00 MB。
         </p>
       </div>
     </section>
@@ -296,36 +296,36 @@
     <section id="benchmark" class="section section-alt">
       <div class="container">
         <div class="section-head">
-          <span class="eyebrow">Ring3 纯用户态实测</span>
-          <h2>零内核驱动，速度反超驱动级工具 16 倍</h2>
-          <p>无需安装 <code>.sys</code> 驱动、兼容 Windows 10/11 内存完整性（HVCI），却能在不杀进程的前提下攻克 Office Word OLE2 保护句柄。</p>
+          <span class="eyebrow" data-i18n="bench_eyebrow">Ring3 纯用户态实测</span>
+          <h2 data-i18n="bench_title">零内核驱动，速度反超驱动级工具 16 倍</h2>
+          <p data-i18n="bench_desc">无需安装 .sys 驱动、兼容 Windows 10/11 内存完整性（HVCI），却能在不杀进程的前提下攻克 Office Word OLE2 保护句柄。</p>
         </div>
 
         <div class="bench-grid">
           <div class="bench-card">
             <div class="bench-card-head">
-              <strong>Windows Word <code>.doc</code> 解锁耗时对比 (ms，越短越好)</strong>
-              <span class="bench-tag">WINWORD.EXE 本机实测</span>
+              <strong data-i18n="bw_head">Windows Word .doc 解锁耗时对比 (ms，越短越好)</strong>
+              <span class="bench-tag" data-i18n="bw_tag">WINWORD.EXE 本机实测</span>
             </div>
             <div class="bench-bars">
               <div class="bench-row">
                 <div class="bench-meta">
-                  <span class="bench-name"><strong>Unlocker (本项目 · Ring3)</strong></span>
-                  <span class="bench-val bench-val-ours">233 ms（引擎 170 ms）· 基准最快（不杀进程解锁 OLE2）</span>
+                  <span class="bench-name"><strong data-i18n="bw_r1_n">Unlocker (本项目 · Ring3)</strong></span>
+                  <span class="bench-val bench-val-ours" data-i18n="bw_r1_v">233 ms（引擎 170 ms）· 基准最快（不杀进程解锁 OLE2）</span>
                 </div>
                 <div class="bench-track"><div class="bench-bar bench-bar-ours" style="width: 6.2%;"></div></div>
               </div>
               <div class="bench-row">
                 <div class="bench-meta">
                   <span class="bench-name">Sysinternals Handle64 (Ring3)</span>
-                  <span class="bench-val">1084 ms（慢 4.7x · 仅检测不解锁）</span>
+                  <span class="bench-val" data-i18n="bw_r2_v">1084 ms（慢 4.7x · 仅检测不解锁）</span>
                 </div>
                 <div class="bench-track"><div class="bench-bar" style="width: 28.6%;"></div></div>
               </div>
               <div class="bench-row">
                 <div class="bench-meta">
-                  <span class="bench-name">LockHunter (Ring0 内核驱动)</span>
-                  <span class="bench-val">3783 ms（慢 16.2x · OLE2 需杀进程）</span>
+                  <span class="bench-name" data-i18n="bw_r3_n">LockHunter (Ring0 内核驱动)</span>
+                  <span class="bench-val" data-i18n="bw_r3_v">3783 ms（慢 16.2x · OLE2 需杀进程）</span>
                 </div>
                 <div class="bench-track"><div class="bench-bar" style="width: 100%;"></div></div>
               </div>
@@ -335,13 +335,13 @@
           <div class="bench-highlights">
             <article class="feature-card">
               <div class="feat-badge feat-blue">Zero Driver · Ring3</div>
-              <h3>纯用户态零蓝屏风险</h3>
-              <p>不注入内核驱动（<code>.sys</code>），不与 HVCI 内核隔离或反作弊冲突；比带驱动的同类工具快 16 倍。</p>
+              <h3 data-i18n="bw_h1_t">纯用户态零蓝屏风险</h3>
+              <p data-i18n="bw_h1_d">不注入内核驱动（.sys），不与 HVCI 内核隔离或反作弊冲突；比带驱动的同类工具快 16 倍。</p>
             </article>
             <article class="feature-card">
               <div class="feat-badge feat-purple">NTFS FileIndex64 · WOW64</div>
-              <h3>硬链接与跨架构无死角命中</h3>
-              <p>直接比对 NTFS 64 位文件索引号并穿透 32/64 位进程边界，哪怕硬链接、符号链接或 <code>subst</code> 虚拟盘占用也能一次查全。</p>
+              <h3 data-i18n="bw_h2_t">硬链接与跨架构无死角命中</h3>
+              <p data-i18n="bw_h2_d">直接比对 NTFS 64 位文件索引号并穿透 32/64 位进程边界，哪怕硬链接、符号链接或 subst 虚拟盘占用也能一次查全。</p>
             </article>
           </div>
         </div>
@@ -349,35 +349,35 @@
         <div class="bench-grid" style="margin-top: 22px;">
           <div class="bench-card">
             <div class="bench-card-head">
-              <strong>Linux 占用检测与无损解锁耗时对比 (ms，80+ 并发进程 8 次中位数)</strong>
-              <span class="bench-tag">WSL Alpine 实测</span>
+              <strong data-i18n="bl_head">Linux 占用检测与无损解锁耗时对比 (ms，80+ 并发进程 8 次中位数)</strong>
+              <span class="bench-tag" data-i18n="bl_tag">WSL Alpine 实测</span>
             </div>
             <div class="bench-bars">
               <div class="bench-row">
                 <div class="bench-meta">
-                  <span class="bench-name"><strong>Unlocker --fast (getdents64 + 零流扫描)</strong></span>
-                  <span class="bench-val bench-val-ours">6.90 ms (min 5.66 ms · 常规负载 6.28 ms)</span>
+                  <span class="bench-name"><strong data-i18n="bl_r1_n">Unlocker --fast (getdents64 + 零流扫描)</strong></span>
+                  <span class="bench-val bench-val-ours" data-i18n="bl_r1_v">6.90 ms (min 5.66 ms · 常规负载 6.28 ms)</span>
                 </div>
                 <div class="bench-track"><div class="bench-bar bench-bar-ours" style="width: 6.4%;"></div></div>
               </div>
               <div class="bench-row">
                 <div class="bench-meta">
-                  <span class="bench-name"><strong>Unlocker --deep (句柄 / 孤立 mmap / 不杀进程解锁)</strong></span>
-                  <span class="bench-val bench-val-ours">7.85 ms (80+ 进程) · 4.54 ms (常规) / 4.88 ms (目录) / 5.01 ms (解锁)</span>
+                  <span class="bench-name"><strong data-i18n="bl_r2_n">Unlocker --deep (句柄 / 孤立 mmap / 不杀进程解锁)</strong></span>
+                  <span class="bench-val bench-val-ours" data-i18n="bl_r2_v">7.85 ms (80+ 进程) · 4.54 ms (常规) / 4.88 ms (目录) / 5.01 ms (解锁)</span>
                 </div>
                 <div class="bench-track"><div class="bench-bar bench-bar-ours" style="width: 7.3%;"></div></div>
               </div>
               <div class="bench-row">
                 <div class="bench-meta">
                   <span class="bench-name">fuser (PSmisc 23.7)</span>
-                  <span class="bench-val">43.13 ms (慢 6.2x · 仅检测，-k 需杀进程)</span>
+                  <span class="bench-val" data-i18n="bl_r3_v">43.13 ms (慢 6.2x · 仅检测，-k 需杀进程)</span>
                 </div>
                 <div class="bench-track"><div class="bench-bar" style="width: 39.9%;"></div></div>
               </div>
               <div class="bench-row">
                 <div class="bench-meta">
                   <span class="bench-name">lsof 4.99.4</span>
-                  <span class="bench-val">108.08 ms (慢 15.7x · 仅检测不支持解锁)</span>
+                  <span class="bench-val" data-i18n="bl_r4_v">108.08 ms (慢 15.7x · 仅检测不支持解锁)</span>
                 </div>
                 <div class="bench-track"><div class="bench-bar" style="width: 100%;"></div></div>
               </div>
@@ -387,13 +387,13 @@
           <div class="bench-highlights">
             <article class="feature-card">
               <div class="feat-badge feat-emerald">Non-Destructive · ptrace</div>
-              <h3>不杀进程远程解锁</h3>
-              <p>通过 <code>dup3(/dev/null)</code> 与 <code>munmap</code> 在 <code>5 ms</code> 内释放持锁，宿主进程存活；不像 <code>fuser -k</code> 必须强杀。</p>
+              <h3 data-i18n="bl_h1_t">不杀进程远程解锁</h3>
+              <p data-i18n="bl_h1_d">通过 dup3(/dev/null) 与 munmap 在 5 ms 内释放持锁，宿主进程存活；不像 fuser -k 必须强杀。</p>
             </article>
             <article class="feature-card">
               <div class="feat-badge feat-sky">Containers · Mounts · Locks</div>
-              <h3>穿透容器与内核服务盲点</h3>
-              <p>覆盖 Docker <code>mnt</code> 命名空间、<code>overlay2</code>、<code>/proc/locks</code>、Samba/NFS、<code>mdadm</code>/LVM、Loop 与 Swap。</p>
+              <h3 data-i18n="bl_h2_t">穿透容器与内核服务盲点</h3>
+              <p data-i18n="bl_h2_d">覆盖 Docker mnt 命名空间、overlay2、/proc/locks、Samba/NFS、LIO iSCSI、mdadm/LVM、Loop 与 Swap。</p>
             </article>
           </div>
         </div>
@@ -401,35 +401,35 @@
         <div class="bench-grid" style="margin-top: 22px;">
           <div class="bench-card">
             <div class="bench-card-head">
-              <strong>macOS (Apple Silicon) 占用检测与 Mach 无损解锁耗时对比 (ms)</strong>
-              <span class="bench-tag">macOS 26.6.2 arm64 实测</span>
+              <strong data-i18n="bm_head">macOS (Apple Silicon) 占用检测与 Mach 无损解锁耗时对比 (ms)</strong>
+              <span class="bench-tag" data-i18n="bm_tag">macOS 26.6.2 arm64 实测</span>
             </div>
             <div class="bench-bars">
               <div class="bench-row">
                 <div class="bench-meta">
-                  <span class="bench-name"><strong>Unlocker --fast (libproc 快速检测)</strong></span>
-                  <span class="bench-val bench-val-ours">6.17 ms (min 3.57 ms · 比 lsof 快 3.9x)</span>
+                  <span class="bench-name"><strong data-i18n="bm_r1_n">Unlocker --fast (libproc 快速检测)</strong></span>
+                  <span class="bench-val bench-val-ours" data-i18n="bm_r1_v">6.17 ms (min 3.57 ms · 比 lsof 快 3.9x)</span>
                 </div>
                 <div class="bench-track"><div class="bench-bar bench-bar-ours" style="width: 24.2%;"></div></div>
               </div>
               <div class="bench-row">
                 <div class="bench-meta">
-                  <span class="bench-name"><strong>Unlocker sudo 无损解锁 (宿主存活)</strong></span>
-                  <span class="bench-val bench-val-ours">8 ms (dup2(/dev/null)) / 69 ms (mach_vm_deallocate mmap)</span>
+                  <span class="bench-name"><strong data-i18n="bm_r2_n">Unlocker sudo 无损解锁 (宿主存活)</strong></span>
+                  <span class="bench-val bench-val-ours" data-i18n="bm_r2_v">8 ms (dup2(/dev/null)) / 69 ms (mach_vm_deallocate mmap)</span>
                 </div>
                 <div class="bench-track"><div class="bench-bar bench-bar-ours" style="width: 31.3%;"></div></div>
               </div>
               <div class="bench-row">
                 <div class="bench-meta">
-                  <span class="bench-name"><strong>Unlocker --deep (全进程 VM + dyld_shared_cache 跳过)</strong></span>
-                  <span class="bench-val bench-val-ours">25.52 ms (句柄) / 25.37 ms (孤立 mmap)</span>
+                  <span class="bench-name"><strong data-i18n="bm_r3_n">Unlocker --deep (全进程 VM + dyld_shared_cache 跳过)</strong></span>
+                  <span class="bench-val bench-val-ours" data-i18n="bm_r3_v">25.52 ms (句柄) / 25.37 ms (孤立 mmap)</span>
                 </div>
                 <div class="bench-track"><div class="bench-bar bench-bar-ours" style="width: 100%;"></div></div>
               </div>
               <div class="bench-row">
                 <div class="bench-meta">
-                  <span class="bench-name">macOS 自带 lsof</span>
-                  <span class="bench-val">23.85 ms (仅检测，不支持无损解锁)</span>
+                  <span class="bench-name" data-i18n="bm_r4_n">macOS 自带 lsof</span>
+                  <span class="bench-val" data-i18n="bm_r4_v">23.85 ms (仅检测，不支持无损解锁)</span>
                 </div>
                 <div class="bench-track"><div class="bench-bar" style="width: 93.5%;"></div></div>
               </div>
@@ -439,13 +439,13 @@
           <div class="bench-highlights">
             <article class="feature-card">
               <div class="feat-badge feat-purple">Mach VM · dyld_shared_cache</div>
-              <h3>自动跳过系统共享缓存区</h3>
-              <p><code>--deep</code> 自动识别 <code>dyld_shared_cache</code> 区域并跳过冗余解析，大幅压缩 Apple Silicon 全进程 VM 扫描耗时。</p>
+              <h3 data-i18n="bm_h1_t">自动跳过系统共享缓存区</h3>
+              <p data-i18n="bm_h1_d">--deep 自动识别 dyld_shared_cache 区域并跳过冗余解析，大幅压缩 Apple Silicon 全进程 VM 扫描耗时。</p>
             </article>
             <article class="feature-card">
               <div class="feat-badge feat-emerald">task_for_pid · Native Cocoa</div>
-              <h3>Mach 远程解锁 + 原生 AppKit</h3>
-              <p>通过 <code>task_for_pid</code> 注入 <code>dup2(/dev/null)</code> 与 <code>mach_vm_deallocate</code> 不杀进程释锁，搭配原生 Cocoa 界面与 Finder 右键服务。</p>
+              <h3 data-i18n="bm_h2_t">Mach 远程解锁 + 原生 AppKit</h3>
+              <p data-i18n="bm_h2_d">通过 task_for_pid 注入 dup2(/dev/null) 与 mach_vm_deallocate 不杀进程释锁，搭配原生 Cocoa 界面与 Finder 快速操作。</p>
             </article>
           </div>
         </div>
