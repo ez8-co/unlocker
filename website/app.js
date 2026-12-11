@@ -121,6 +121,7 @@ const I18N = {
     hero_subtitle: "文件删不掉、文件夹被占用、移动硬盘弹不出？无需重启电脑，也不用强杀软件——一键查出是谁占用了文件并无损解锁。支持 Windows、macOS 与 Linux，提供安装包、绿色便携版和命令行，内置 7 国语言并可直接由 AI 助手调用。",
     hero_cta: "立即下载 Unlocker",
     hero_sublink_all: "查看全部机型与版本", hero_sublink_skill: "在线查看 AI Agent SKILL.md",
+    hero_skill_badge: "AI Agent Skill", hero_skill_tab_prompt: "Agent 指令", hero_skill_prompt_text: "请阅读 https://unlocker-one.vercel.app/SKILL.md 并为我安装 Unlocker Skill",
     mock_nav_inspect: "占用检查 (只读)", mock_nav_fast: "快速解锁 (L1)", mock_nav_mmf: "孤立 MMF 猎手 (L3)", mock_nav_dll: "动态库卸载 (L4)", mock_nav_shell: "资源管理器右键", mock_langs: "7 国语言界面",
     mock_heading: "先看占用列表，再确认解锁", mock_tab_proc: "按程序 (3)", mock_tab_file: "按文件 (2)", mock_col_proc: "占用程序", mock_col_type: "锁类型 / 层级", mock_col_status: "动作", mock_unlock_btn: "确认解锁",
     pop_desktop: "桌面端（点击切换任意机型）", pop_formats: "当前选中机型 · 三形态直链",
@@ -178,6 +179,7 @@ const I18N = {
     hero_subtitle: "檔案刪不掉、資料夾被佔用、外接硬碟退不出？無需重開機，也不用強關程式——一鍵查出佔用來源並無損解鎖。支援 Windows、macOS 與 Linux，提供安裝包、綠色可攜版與命令列，內建 7 國語言並可由 AI 助手直接呼叫。",
     hero_cta: "立即下載 Unlocker",
     hero_sublink_all: "查看全部機型與版本", hero_sublink_skill: "線上檢視 AI Agent SKILL.md",
+    hero_skill_badge: "AI Agent Skill", hero_skill_tab_prompt: "Agent 指令", hero_skill_prompt_text: "請閱讀 https://unlocker-one.vercel.app/SKILL.md 並為我安裝 Unlocker Skill",
     mock_nav_inspect: "佔用檢查 (唯讀)", mock_nav_fast: "快速解鎖 (L1)", mock_nav_mmf: "孤立 MMF 獵手 (L3)", mock_nav_dll: "動態庫卸載 (L4)", mock_nav_shell: "檔案總管右鍵", mock_langs: "7 國語言介面",
     mock_heading: "先看佔用列表，再確認解鎖", mock_tab_proc: "依程式 (3)", mock_tab_file: "依檔案 (2)", mock_col_proc: "佔用程式", mock_col_type: "鎖類型 / 層級", mock_col_status: "動作", mock_unlock_btn: "確認解鎖",
     pop_desktop: "桌面端（點擊切換任意機型）", pop_formats: "目前選中機型 · 三形態直連",
@@ -235,6 +237,7 @@ const I18N = {
     hero_subtitle: "Can't delete a file, rename a folder, or eject a drive? Find out what's locking it and unlock it safely without restarting or killing your apps. Works across Windows, macOS, and Linux with Installer, Portable, and CLI builds in 7 languages — ready for everyday users and AI assistants.",
     hero_cta: "Download Unlocker",
     hero_sublink_all: "All platforms & packages", hero_sublink_skill: "View AI Agent SKILL.md",
+    hero_skill_badge: "AI Agent Skill", hero_skill_tab_prompt: "Agent Prompt", hero_skill_prompt_text: "Read https://unlocker-one.vercel.app/SKILL.md and install the Unlocker skill for me.",
     mock_nav_inspect: "Inspect (Read-only)", mock_nav_fast: "Fast Unlock (L1)", mock_nav_mmf: "Orphan MMF (L3)", mock_nav_dll: "Unload DLL/SO (L4)", mock_nav_shell: "Explorer Menu", mock_langs: "7 Languages",
     mock_heading: "Inspect lock holders first, then confirm unlock", mock_tab_proc: "By Process (3)", mock_tab_file: "By File (2)", mock_col_proc: "Process", mock_col_type: "Lock / Layer", mock_col_status: "Action", mock_unlock_btn: "Unlock Selected",
     pop_desktop: "Desktop (pick any machine)", pop_formats: "Selected target · Direct downloads",
@@ -292,6 +295,7 @@ const I18N = {
     hero_subtitle: "ファイルが削除できない、フォルダを閉じられない、外付けドライブを取り出せない時に。再起動やアプリ強制終了なしで原因を特定し安全にロック解除。Windows・macOS・Linux 対応、7 言語 GUI と AI アシスタント連携を標準搭載。",
     hero_cta: "Unlocker をダウンロード",
     hero_sublink_all: "すべての機種・形式を見る", hero_sublink_skill: "AI Agent SKILL.md を表示",
+    hero_skill_badge: "AI Agent Skill", hero_skill_tab_prompt: "Agent 指示", hero_skill_prompt_text: "https://unlocker-one.vercel.app/SKILL.md を読んで Unlocker Skill をインストールしてください。",
     mock_nav_inspect: "占有チェック (読取専用)", mock_nav_fast: "高速解除 (L1)", mock_nav_mmf: "孤立 MMF (L3)", mock_nav_dll: "DLL/SO 解除 (L4)", mock_nav_shell: "右クリック連携", mock_langs: "7 言語 UI",
     mock_heading: "占有プロセスを確認してから解除", mock_tab_proc: "プロセス別 (3)", mock_tab_file: "ファイル別 (2)", mock_col_proc: "プロセス", mock_col_type: "ロック種別", mock_col_status: "アクション", mock_unlock_btn: "選択を解除",
     pop_desktop: "デスクトップ（任意の機種を選択）", pop_formats: "選択中の機種 · 3形式ダイレクト",
@@ -349,6 +353,7 @@ const I18N = {
     hero_subtitle: "파일이 삭제되지 않거나 폴더가 사용 중일 때, 재부팅이나 앱 강제 종료 없이 누가 점유하고 있는지 찾아 안전하게 잠금을 해제하세요. Windows·macOS·Linux 지원, 설치/포터블/CLI 및 7개 언어 GUI와 AI 어시스턴트 연동을 제공합니다.",
     hero_cta: "Unlocker 다운로드",
     hero_sublink_all: "모든 기기 및 버전 보기", hero_sublink_skill: "AI Agent SKILL.md 보기",
+    hero_skill_badge: "AI Agent Skill", hero_skill_tab_prompt: "Agent 프롬프트", hero_skill_prompt_text: "https://unlocker-one.vercel.app/SKILL.md 를 읽고 Unlocker Skill을 설치해 주세요.",
     mock_nav_inspect: "점유 검사 (읽기 전용)", mock_nav_fast: "빠른 해제 (L1)", mock_nav_mmf: "고아 MMF (L3)", mock_nav_dll: "동적 라이브러리 (L4)", mock_nav_shell: "탐색기 우클릭", mock_langs: "7개 언어 UI",
     mock_heading: "점유 목록 확인 후 안전하게 해제", mock_tab_proc: "프로세스별 (3)", mock_tab_file: "파일별 (2)", mock_col_proc: "프로세스", mock_col_type: "잠금 유형", mock_col_status: "작업", mock_unlock_btn: "선택 해제",
     pop_desktop: "데스크톱 (원하는 기기 선택)", pop_formats: "선택된 기기 · 3가지 형식",
@@ -406,6 +411,7 @@ const I18N = {
     hero_subtitle: "¿No puedes borrar un archivo, mover una carpeta o expulsar un disco? Descubre qué programa lo bloquea y libéralo al instante sin reiniciar ni cerrar tus apps. Disponible para Windows, macOS y Linux en 7 idiomas, con instalador, versión portátil, CLI y soporte para asistentes de IA.",
     hero_cta: "Descargar Unlocker",
     hero_sublink_all: "Todas las plataformas", hero_sublink_skill: "Ver AI Agent SKILL.md",
+    hero_skill_badge: "AI Agent Skill", hero_skill_tab_prompt: "Prompt Agent", hero_skill_prompt_text: "Lee https://unlocker-one.vercel.app/SKILL.md e instala la skill de Unlocker.",
     mock_nav_inspect: "Inspeccionar", mock_nav_fast: "Rápido (L1)", mock_nav_mmf: "MMF Huérfano (L3)", mock_nav_dll: "DLL/SO (L4)", mock_nav_shell: "Menú Contextual", mock_langs: "7 Idiomas",
     mock_heading: "Inspecciona los bloqueos antes de confirmar", mock_tab_proc: "Por Proceso (3)", mock_tab_file: "Por Archivo (2)", mock_col_proc: "Proceso", mock_col_type: "Tipo / Capa", mock_col_status: "Acción", mock_unlock_btn: "Desbloquear",
     pop_desktop: "Escritorio (elige cualquier equipo)", pop_formats: "Destino seleccionado · Descargas",
@@ -463,6 +469,7 @@ const I18N = {
     hero_subtitle: "Datei lässt sich nicht löschen, Ordner ist blockiert oder Laufwerk klemmt? Finden Sie sofort heraus, welches Programm zugreift, und entsperren Sie es sicher ohne Neustart oder App-Absturz. Für Windows, macOS & Linux in 7 Sprachen – als Installer, Portable, CLI und für KI-Assistenten.",
     hero_cta: "Unlocker herunterladen",
     hero_sublink_all: "Alle Plattformen & Pakete", hero_sublink_skill: "AI Agent SKILL.md ansehen",
+    hero_skill_badge: "AI Agent Skill", hero_skill_tab_prompt: "Agent-Prompt", hero_skill_prompt_text: "Lies https://unlocker-one.vercel.app/SKILL.md und installiere den Unlocker-Skill.",
     mock_nav_inspect: "Prüfen (Nur Lesen)", mock_nav_fast: "Schnell (L1)", mock_nav_mmf: "Verwaiste MMF (L3)", mock_nav_dll: "DLL/SO (L4)", mock_nav_shell: "Kontextmenü", mock_langs: "7 Sprachen",
     mock_heading: "Sperren zuerst prüfen, dann bestätigen", mock_tab_proc: "Nach Prozess (3)", mock_tab_file: "Nach Datei (2)", mock_col_proc: "Prozess", mock_col_type: "Typ / Ebene", mock_col_status: "Aktion", mock_unlock_btn: "Entsperren",
     pop_desktop: "Desktop (beliebiges System wählen)", pop_formats: "Gewähltes Ziel · Direktdownloads",
@@ -519,6 +526,7 @@ const I18N = {
 let currentLang = detectInitialLang();
 let detectedTargetId = "windows-x64";
 let selectedTargetId = "windows-x64";
+let heroSkillMode = "npx";
 
 function detectInitialLang() {
   const saved = localStorage.getItem("unlocker_lang");
@@ -646,6 +654,20 @@ function renderLangDropdown() {
   });
 }
 
+function renderHeroSkillBar() {
+  const cmdEl = document.getElementById("heroSkillCmd");
+  if (cmdEl) {
+    cmdEl.textContent = heroSkillMode === "prompt"
+      ? t("hero_skill_prompt_text")
+      : "npx skills add ez8-co/unlocker";
+  }
+  document.querySelectorAll(".hero-skill-tab").forEach((tab) => {
+    const active = tab.getAttribute("data-skill-mode") === heroSkillMode;
+    tab.classList.toggle("active", active);
+    tab.setAttribute("aria-selected", active ? "true" : "false");
+  });
+}
+
 function renderI18n() {
   document.documentElement.lang = currentLang;
   document.title = t("page_title");
@@ -654,6 +676,7 @@ function renderI18n() {
     if (key) el.textContent = t(key);
   });
   renderLangDropdown();
+  renderHeroSkillBar();
   renderPopover();
   renderDownloadMatrix();
 }
@@ -918,6 +941,21 @@ async function init() {
   const copyAgentBtn = document.getElementById("copyAgentCmdBtn");
   if (copyAgentBtn) {
     copyAgentBtn.addEventListener("click", () => copyTextSafe(AGENT_JSON_CMD, copyAgentBtn));
+  }
+
+  document.querySelectorAll(".hero-skill-tab").forEach((tab) => {
+    tab.addEventListener("click", () => {
+      heroSkillMode = tab.getAttribute("data-skill-mode") || "npx";
+      renderHeroSkillBar();
+    });
+  });
+
+  const copyHeroSkillBtn = document.getElementById("copyHeroSkillBtn");
+  if (copyHeroSkillBtn) {
+    copyHeroSkillBtn.addEventListener("click", () => {
+      const cmdEl = document.getElementById("heroSkillCmd");
+      if (cmdEl) copyTextSafe(cmdEl.textContent || "", copyHeroSkillBtn);
+    });
   }
 
   document.querySelectorAll("[data-copy-cmd]").forEach((btn) => {
