@@ -87,12 +87,15 @@ pause
     Compress-Archive -Path "$portStage\*" -DestinationPath $portZip
 
     # 3. Installer (.exe via Inno Setup iscc.exe if available, otherwise PowerShell/IExpress installer script + bundle)
-    $iscc = Get-Command iscc.exe -ErrorAction SilentlyContinue
-    if (-not $iscc -and (Test-Path "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe")) {
-        $iscc = Get-Item "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+    $isccCmd = Get-Command iscc.exe -ErrorAction SilentlyContinue
+    $isccExe = $null
+    if ($isccCmd) {
+        $isccExe = $isccCmd.Source
+    } elseif (Test-Path "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe") {
+        $isccExe = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
     }
-    $installerExe = Join-Path $OutDir "unlocker-$Version-windows-$Arch-setup.exe"
-    if ($iscc) {
+    $installerExe = Join-Path $OutDir "unlocker-$Version-windows-$Arch-installer.exe"
+    if ($isccExe) {
         $issPath = Join-Path $tmpRoot "unlocker.iss"
         $absBuild = (Resolve-Path $binStage).Path
         $absOut   = (Resolve-Path $OutDir).Path
@@ -106,7 +109,7 @@ AppPublisher=ez8-co
 DefaultDirName={autopf}\Unlocker
 DefaultGroupName=Unlocker
 OutputDir=$absOut
-OutputBaseFilename=unlocker-$Version-windows-$Arch-setup
+OutputBaseFilename=unlocker-$Version-windows-$Arch-installer
 Compression=lzma2
 SolidCompression=yes
 PrivilegesRequiredOverridesAllowed=dialog
@@ -134,7 +137,8 @@ Filename: "{app}\unlocker-gui.exe"; Description: "Launch Unlocker"; Flags: nowai
 [UninstallRun]
 Filename: "{app}\unlocker.exe"; Parameters: "shell-ext uninstall"; Flags: runhidden
 "@ | Set-Content -Path $issPath -Encoding UTF8
-        & $iscc.FullName $issPath
+        & $isccExe $issPath
+        if ($LASTEXITCODE -ne 0) { throw "ISCC failed with exit code $LASTEXITCODE" }
     } else {
         # Fallback: produce an installer package ZIP with one-click setup.ps1 (installs to LocalAppData\Programs\Unlocker + PATH + Start Menu + Shell Ext)
         $setupStage = Join-Path $tmpRoot "installer"
