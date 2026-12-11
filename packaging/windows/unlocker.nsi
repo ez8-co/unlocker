@@ -1,142 +1,133 @@
-Unicode true
-SetCompressor /SOLID lzma
-ManifestDPIAware true
-ManifestSupportedOS Win10
-RequestExecutionLevel user
+; Unlocker Windows Installer (NSIS v3.10+ Unicode / MUI2)
+; Copyright (c) 2010-2026 Orca Zhang
+
+Unicode True
 
 !include "MUI2.nsh"
-!include "WinVer.nsh"
 !include "x64.nsh"
 
 !ifndef VERSION
-    !define VERSION "2.0.0"
+  !define VERSION "1.0.0"
 !endif
-!ifndef FILE_VERSION
-    !define FILE_VERSION "2.0.0.0"
-!endif
-!ifndef SETUP_EXE
-    !define SETUP_EXE "..\..\dist\Unlocker-${VERSION}-windows-amd64-setup.exe"
+!ifndef ARCH
+  !define ARCH "x64"
 !endif
 !ifndef BIN_DIR
-    !define BIN_DIR "..\..\build\Release"
+  !define BIN_DIR "..\..\build\Release"
+!endif
+!ifndef REPO_DIR
+  !define REPO_DIR "..\.."
+!endif
+!ifndef EULA_PATH
+  !define EULA_PATH "EULA.txt"
+!endif
+!ifndef OUT_FILE
+  !define OUT_FILE "unlocker-v${VERSION}-windows-${ARCH}-installer.exe"
 !endif
 
-!define PUBLISHER "orca-zhang"
-!define UNINSTALL_KEY "Software\Microsoft\Windows\CurrentVersion\Uninstall\Unlocker"
+Name "Unlocker ${VERSION}"
+OutFile "${OUT_FILE}"
+RequestExecutionLevel admin
+SetCompressor /SOLID lzma
+ShowInstDetails show
+ShowUnInstDetails show
 
-Name "Unlocker"
-OutFile "${SETUP_EXE}"
-InstallDir "$LOCALAPPDATA\Programs\Unlocker"
+!if "${ARCH}" == "x86"
+  InstallDir "$PROGRAMFILES32\Unlocker"
+!else
+  InstallDir "$PROGRAMFILES64\Unlocker"
+!endif
+InstallDirRegKey HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\Unlocker" "InstallLocation"
 
-Var ExistingInstall
-
-!define MUI_ICON "..\..\src\gui\unlocker.ico"
-!define MUI_UNICON "${MUI_ICON}"
-!define MUI_HEADERIMAGE
-!define MUI_HEADERIMAGE_RIGHT
-!define MUI_HEADERIMAGE_BITMAP "header.bmp"
-!define MUI_WELCOMEFINISHPAGE_BITMAP "wizard.bmp"
 !define MUI_ABORTWARNING
-!define MUI_FINISHPAGE_RUN "$INSTDIR\unlocker-gui.exe"
+!define MUI_ICON "${REPO_DIR}\src\gui\unlocker.ico"
+!define MUI_UNICON "${REPO_DIR}\src\gui\unlocker.ico"
 
+; Pages
 !insertmacro MUI_PAGE_WELCOME
-!insertmacro MUI_PAGE_LICENSE "EULA.txt"
-!define MUI_PAGE_CUSTOMFUNCTION_PRE KeepInstallDirectory
+!insertmacro MUI_PAGE_LICENSE "${EULA_PATH}"
+!insertmacro MUI_PAGE_COMPONENTS
 !insertmacro MUI_PAGE_DIRECTORY
 !insertmacro MUI_PAGE_INSTFILES
+!define MUI_FINISHPAGE_RUN "$INSTDIR\unlocker-gui.exe"
 !insertmacro MUI_PAGE_FINISH
+
 !insertmacro MUI_UNPAGE_CONFIRM
 !insertmacro MUI_UNPAGE_INSTFILES
 
-!insertmacro MUI_LANGUAGE "SimpChinese"
+; 7 Languages matching Unlocker Desktop UI
 !insertmacro MUI_LANGUAGE "English"
-
-LangString UnsupportedWindows ${LANG_ENGLISH} "Unlocker requires Windows 10 or later (x64)."
-LangString UnsupportedWindows ${LANG_SIMPCHINESE} "Unlocker 需要 Windows 10 或更高版本（64位）。"
-LangString SetupWriteFailed ${LANG_ENGLISH} "Setup could not write all required files. Close Unlocker and try again."
-LangString SetupWriteFailed ${LANG_SIMPCHINESE} "无法写入全部安装文件，请先关闭 Unlocker 后重试。"
-LangString UninstallFailed ${LANG_ENGLISH} "Unlocker could not be fully removed. Close Unlocker and try again."
-LangString UninstallFailed ${LANG_SIMPCHINESE} "无法完整卸载 Unlocker，请先关闭 Unlocker 后重试。"
-
-VIProductVersion "${FILE_VERSION}"
-VIAddVersionKey "ProductName" "Unlocker"
-VIAddVersionKey "ProductVersion" "${VERSION}"
-VIAddVersionKey "FileDescription" "Unlocker Setup"
-VIAddVersionKey "FileVersion" "${VERSION}"
-VIAddVersionKey "CompanyName" "${PUBLISHER}"
-VIAddVersionKey "LegalCopyright" "Copyright (c) 2026 orca-zhang"
+!insertmacro MUI_LANGUAGE "SimpChinese"
+!insertmacro MUI_LANGUAGE "TradChinese"
+!insertmacro MUI_LANGUAGE "Japanese"
+!insertmacro MUI_LANGUAGE "Korean"
+!insertmacro MUI_LANGUAGE "Spanish"
+!insertmacro MUI_LANGUAGE "German"
 
 Function .onInit
-    ${IfNot} ${AtLeastWin10}
-    ${OrIfNot} ${RunningX64}
-        MessageBox MB_OK|MB_ICONSTOP "$(UnsupportedWindows)" /SD IDOK
-        Abort
-    ${EndIf}
-    ReadRegStr $ExistingInstall HKCU "${UNINSTALL_KEY}" "InstallLocation"
-    ${If} $ExistingInstall != ""
-        StrCpy $INSTDIR $ExistingInstall
-    ${EndIf}
+  !insertmacro MUI_LANGDLL_DISPLAY
 FunctionEnd
 
-Function KeepInstallDirectory
-    ${If} $ExistingInstall != ""
-        Abort
-    ${EndIf}
-FunctionEnd
+Section "Unlocker Core (GUI + CLI)" SecCore
+  SectionIn RO
+  SetOutPath "$INSTDIR"
+  File "${BIN_DIR}\unlocker-gui.exe"
+  File "${BIN_DIR}\unlocker.exe"
+  File "${BIN_DIR}\unlocker_shell_ext.dll"
+  File "${REPO_DIR}\SKILL.md"
+  File "${REPO_DIR}\LICENSE"
+  File "${EULA_PATH}"
 
-Section "Unlocker"
-    ClearErrors
-    SetOutPath "$INSTDIR"
-    File "${BIN_DIR}\unlocker.exe"
-    IfErrors setup_failed
-    File "${BIN_DIR}\unlocker-gui.exe"
-    IfErrors setup_failed
-    File "${BIN_DIR}\unlocker_shell_ext.dll"
-    File /oname=LICENSE.txt "..\..\LICENSE"
-    File "EULA.txt"
-    WriteUninstaller "$INSTDIR\Uninstall-Unlocker.exe"
-    IfErrors setup_failed
+  WriteUninstaller "$INSTDIR\Uninstall.exe"
 
-    ; Register Explorer context menu + COM shell extension (HKCU)
-    nsExec::ExecToLog '"$INSTDIR\unlocker.exe" shell-ext install'
+  ; Start Menu shortcuts
+  CreateDirectory "$SMPROGRAMS\Unlocker"
+  CreateShortcut "$SMPROGRAMS\Unlocker\Unlocker.lnk" "$INSTDIR\unlocker-gui.exe"
+  CreateShortcut "$SMPROGRAMS\Unlocker\Uninstall Unlocker.lnk" "$INSTDIR\Uninstall.exe"
 
-    CreateShortCut "$SMPROGRAMS\Unlocker.lnk" "$INSTDIR\unlocker-gui.exe"
-    WriteRegStr HKCU "${UNINSTALL_KEY}" "DisplayName" "Unlocker"
-    WriteRegStr HKCU "${UNINSTALL_KEY}" "DisplayVersion" "${VERSION}"
-    WriteRegStr HKCU "${UNINSTALL_KEY}" "DisplayIcon" "$INSTDIR\unlocker-gui.exe"
-    WriteRegStr HKCU "${UNINSTALL_KEY}" "Publisher" "${PUBLISHER}"
-    WriteRegStr HKCU "${UNINSTALL_KEY}" "InstallLocation" "$INSTDIR"
-    WriteRegStr HKCU "${UNINSTALL_KEY}" "UninstallString" '"$INSTDIR\Uninstall-Unlocker.exe"'
-    WriteRegStr HKCU "${UNINSTALL_KEY}" "QuietUninstallString" '"$INSTDIR\Uninstall-Unlocker.exe" /S'
-    WriteRegDWORD HKCU "${UNINSTALL_KEY}" "NoModify" 1
-    WriteRegDWORD HKCU "${UNINSTALL_KEY}" "NoRepair" 1
-    IfErrors 0 setup_done
-setup_failed:
-    MessageBox MB_OK|MB_ICONSTOP "$(SetupWriteFailed)" /SD IDOK
-    SetErrorLevel 1
-    Abort
-setup_done:
+  ; Add/Remove Programs registry
+  WriteRegStr HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\Unlocker" "DisplayName" "Unlocker ${VERSION}"
+  WriteRegStr HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\Unlocker" "DisplayVersion" "${VERSION}"
+  WriteRegStr HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\Unlocker" "Publisher" "Orca Zhang"
+  WriteRegStr HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\Unlocker" "URLInfoAbout" "http://ez8.co"
+  WriteRegStr HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\Unlocker" "InstallLocation" "$INSTDIR"
+  WriteRegStr HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\Unlocker" "DisplayIcon" "$INSTDIR\unlocker-gui.exe"
+  WriteRegStr HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\Unlocker" "UninstallString" '"$INSTDIR\Uninstall.exe"'
+  WriteRegDWORD HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\Unlocker" "NoModify" 1
+  WriteRegDWORD HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\Unlocker" "NoRepair" 1
 SectionEnd
 
+Section "Windows Explorer Context Menu" SecShellExt
+  ExecWait '"$INSTDIR\unlocker.exe" shell-ext install --machine'
+SectionEnd
+
+Section /o "Desktop Shortcut" SecDesktop
+  CreateShortcut "$DESKTOP\Unlocker.lnk" "$INSTDIR\unlocker-gui.exe"
+SectionEnd
+
+!insertmacro MUI_FUNCTION_DESCRIPTION_BEGIN
+  !insertmacro MUI_DESCRIPTION_TEXT ${SecCore} "Unlocker Desktop GUI, CLI, and core Ring3 unlocking engine."
+  !insertmacro MUI_DESCRIPTION_TEXT ${SecShellExt} "Register 'Unlocker' in Windows Explorer right-click menu."
+  !insertmacro MUI_DESCRIPTION_TEXT ${SecDesktop} "Create an Unlocker shortcut on your Desktop."
+!insertmacro MUI_FUNCTION_DESCRIPTION_END
+
 Section "Uninstall"
-    ClearErrors
-    nsExec::ExecToLog '"$INSTDIR\unlocker.exe" shell-ext uninstall'
-    Delete "$INSTDIR\unlocker.exe"
-    IfErrors uninstall_failed
-    Delete "$INSTDIR\unlocker-gui.exe"
-    IfErrors uninstall_failed
-    Delete "$INSTDIR\unlocker_shell_ext.dll"
-    Delete "$INSTDIR\LICENSE.txt"
-    Delete "$INSTDIR\EULA.txt"
-    Delete "$SMPROGRAMS\Unlocker.lnk"
-    IfErrors uninstall_failed
-    DeleteRegKey HKCU "${UNINSTALL_KEY}"
-    IfErrors uninstall_failed
-    Delete "$INSTDIR\Uninstall-Unlocker.exe"
-    RMDir "$INSTDIR"
-    Goto uninstall_done
-uninstall_failed:
-    MessageBox MB_OK|MB_ICONSTOP "$(UninstallFailed)" /SD IDOK
-    SetErrorLevel 1
-uninstall_done:
+  ExecWait '"$INSTDIR\unlocker.exe" shell-ext uninstall --machine'
+  ExecWait '"$INSTDIR\unlocker.exe" shell-ext uninstall'
+
+  Delete "$DESKTOP\Unlocker.lnk"
+  Delete "$SMPROGRAMS\Unlocker\Unlocker.lnk"
+  Delete "$SMPROGRAMS\Unlocker\Uninstall Unlocker.lnk"
+  RMDir "$SMPROGRAMS\Unlocker"
+
+  Delete "$INSTDIR\unlocker-gui.exe"
+  Delete "$INSTDIR\unlocker.exe"
+  Delete "$INSTDIR\unlocker_shell_ext.dll"
+  Delete "$INSTDIR\SKILL.md"
+  Delete "$INSTDIR\LICENSE"
+  Delete "$INSTDIR\EULA.txt"
+  Delete "$INSTDIR\Uninstall.exe"
+  RMDir "$INSTDIR"
+
+  DeleteRegKey HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\Unlocker"
 SectionEnd

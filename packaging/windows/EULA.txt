@@ -1,12 +1,30 @@
-End User License Agreement (EULA) for Unlocker
+END-USER LICENSE AGREEMENT (EULA) FOR UNLOCKER
 
-Copyright (c) 2026 orca-zhang. All rights reserved.
+Copyright (c) 2010-2026 Orca Zhang (http://ez8.co). All rights reserved.
 
-1. Grant of License
-orca-zhang grants you a non-exclusive, non-transferable license to install and use Unlocker on Windows, macOS, and Linux systems in accordance with the accompanying MIT License.
+IMPORTANT - READ CAREFULLY:
+This End-User License Agreement ("Agreement") is a legal agreement between you (either an individual or a single entity, "User") and Orca Zhang ("Author") for the Unlocker software product, which includes computer software, command-line utilities, shell extensions, documentation, and associated media ("Software").
 
-2. Ring3 User-Mode Operation
-Unlocker operates in user mode (Ring3) without installing kernel-mode drivers (.sys). By using handle-closing, memory-view unmapping, or process-termination features, you acknowledge that forcibly detaching handles from running applications may cause unsaved changes in those applications to require saving to a new location.
+By installing, copying, or otherwise using the Software, you agree to be bound by the terms of this Agreement. If you do not agree to the terms of this Agreement, do not install or use the Software.
 
-3. Disclaimer of Warranty
-This software is provided by orca-zhang "AS IS", without warranty of any kind, express or implied. In no event shall orca-zhang be liable for any claim, damages, or other liability arising from the use of this software.
+1. GRANT OF LICENSE
+The Software is licensed under the MIT License alongside the terms below. You are granted a non-exclusive, worldwide, royalty-free license to install, use, copy, modify, and distribute the Software for personal, educational, and commercial purposes, provided that the above copyright notice and this permission notice appear in all copies.
+
+2. NATURE OF THE SOFTWARE & SAFETY NOTICE
+Unlocker operates in user mode (Ring3) to inspect and release locked file handles, memory-mapped file views, working-directory references, and loaded dynamic libraries.
+- Closing open handles, unmapping memory views, or terminating processes in another running application may cause that application to lose unsaved data or behave unexpectedly.
+- You are solely responsible for saving any important work and verifying the impact before performing unlock, delete, rename, move, or process-termination actions.
+
+3. RESTRICTIONS
+You may not remove or alter any copyright, trademark, or attribution notices from the Software, nor misrepresent the origin of the Software.
+
+4. DISCLAIMER OF WARRANTIES
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND NONINFRINGEMENT. THE ENTIRE RISK AS TO THE QUALITY AND PERFORMANCE OF THE SOFTWARE IS WITH YOU.
+
+5. LIMITATION OF LIABILITY
+IN NO EVENT SHALL THE AUTHOR (ORCA ZHANG) OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, LOSS OF DATA, LOSS OF PROFITS, OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT, ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+Signed:
+Orca Zhang
+Website: http://ez8.co
+Email: orca.zhang@yahoo.com

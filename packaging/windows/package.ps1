@@ -86,59 +86,28 @@ pause
     if (Test-Path $portZip) { Remove-Item $portZip -Force }
     Compress-Archive -Path "$portStage\*" -DestinationPath $portZip
 
-    # 3. Installer (.exe via Inno Setup iscc.exe if available, otherwise PowerShell/IExpress installer script + bundle)
-    $isccCmd = Get-Command iscc.exe -ErrorAction SilentlyContinue
-    $isccExe = $null
-    if ($isccCmd) {
-        $isccExe = $isccCmd.Source
-    } elseif (Test-Path "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe") {
-        $isccExe = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+    # 3. Installer (.exe via NSIS v3.10 makensis.exe if available, otherwise setup.zip fallback)
+    $makensisCmd = Get-Command makensis.exe -ErrorAction SilentlyContinue
+    $makensisExe = $null
+    if ($makensisCmd) {
+        $makensisExe = $makensisCmd.Source
+    } elseif (Test-Path "C:\nsis-v3.10\makensis.exe") {
+        $makensisExe = "C:\nsis-v3.10\makensis.exe"
+    } elseif (Test-Path "${env:ProgramFiles(x86)}\NSIS\makensis.exe") {
+        $makensisExe = "${env:ProgramFiles(x86)}\NSIS\makensis.exe"
     }
     $installerExe = Join-Path $OutDir "unlocker-$Version-windows-$Arch-installer.exe"
-    if ($isccExe) {
-        $issPath = Join-Path $tmpRoot "unlocker.iss"
+    if ($makensisExe) {
         $absBuild = (Resolve-Path $binStage).Path
         $absOut   = (Resolve-Path $OutDir).Path
         $absRepo  = (Get-Location).Path
+        $absNsi   = Join-Path $absRepo "packaging\windows\unlocker.nsi"
+        $absEula  = Join-Path $absRepo "packaging\windows\EULA.txt"
+        $absOutExe = Join-Path $absOut "unlocker-$Version-windows-$Arch-installer.exe"
         $verNum   = $Version.TrimStart("v")
-        @"
-[Setup]
-AppName=Unlocker
-AppVersion=$verNum
-AppPublisher=ez8-co
-DefaultDirName={autopf}\Unlocker
-DefaultGroupName=Unlocker
-OutputDir=$absOut
-OutputBaseFilename=unlocker-$Version-windows-$Arch-installer
-Compression=lzma2
-SolidCompression=yes
-PrivilegesRequiredOverridesAllowed=dialog
-ArchitecturesInstallIn64BitMode=$(if ($Arch -eq 'x86') { '' } else { 'x64compatible' })
-
-[Files]
-Source: "$absBuild\unlocker-gui.exe"; DestDir: "{app}"; Flags: ignoreversion
-Source: "$absBuild\unlocker.exe"; DestDir: "{app}"; Flags: ignoreversion
-Source: "$absBuild\unlocker_shell_ext.dll"; DestDir: "{app}"; Flags: ignoreversion
-Source: "$absRepo\SKILL.md"; DestDir: "{app}"; Flags: ignoreversion
-Source: "$absRepo\LICENSE"; DestDir: "{app}"; Flags: ignoreversion
-
-[Icons]
-Name: "{group}\Unlocker"; Filename: "{app}\unlocker-gui.exe"
-Name: "{autodesktop}\Unlocker"; Filename: "{app}\unlocker-gui.exe"; Tasks: desktopicon
-
-[Tasks]
-Name: "shellext"; Description: "Register Windows Explorer right-click menu (Shell Extension)"; Flags: checkedonce
-Name: "desktopicon"; Description: "Create a desktop shortcut"; Flags: unchecked
-
-[Run]
-Filename: "{app}\unlocker.exe"; Parameters: "shell-ext install"; Tasks: shellext; Flags: runhidden
-Filename: "{app}\unlocker-gui.exe"; Description: "Launch Unlocker"; Flags: nowait postinstall skipifsilent
-
-[UninstallRun]
-Filename: "{app}\unlocker.exe"; Parameters: "shell-ext uninstall"; Flags: runhidden
-"@ | Set-Content -Path $issPath -Encoding UTF8
-        & $isccExe $issPath
-        if ($LASTEXITCODE -ne 0) { throw "ISCC failed with exit code $LASTEXITCODE" }
+        if (Test-Path $absOutExe) { Remove-Item $absOutExe -Force }
+        & $makensisExe /DVERSION=$verNum /DARCH=$Arch /DBIN_DIR="$absBuild" /DREPO_DIR="$absRepo" /DEULA_PATH="$absEula" /DOUT_FILE="$absOutExe" "$absNsi"
+        if ($LASTEXITCODE -ne 0) { throw "makensis failed with exit code $LASTEXITCODE" }
     } else {
         # Fallback: produce an installer package ZIP with one-click setup.ps1 (installs to LocalAppData\Programs\Unlocker + PATH + Start Menu + Shell Ext)
         $setupStage = Join-Path $tmpRoot "installer"

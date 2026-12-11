@@ -41,9 +41,9 @@ jobs:
         shell: pwsh
         run: ctest --test-dir build -C Release --output-on-failure
 
-      - name: Install UPX
+      - name: Install UPX & NSIS
         shell: pwsh
-        run: choco install upx -y --no-progress
+        run: choco install upx nsis -y --no-progress
 
       - name: Package Installer, CLI, and Portable (${{ matrix.arch }})
         shell: pwsh
