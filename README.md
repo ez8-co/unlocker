@@ -101,6 +101,8 @@ For deep implementation details (including mount/symlink/OverlayFS/APFS firmlink
 | Orphan `mmap` Inspect (Closed FD) | — | **25.37 ms** | 23.85 ms |
 | Non-Destructive Unlock (`sudo`, Holder Alive) | **8 ms** (`dup2(/dev/null)` via Mach `task_for_pid`) | **69 ms** (`mach_vm_deallocate` orphan `mmap`) | Not supported |
 
+![macOS Benchmark](website/assets/benchmark_macos_en.png)
+
 ---
 
 ## Distribution Packages & Official Website

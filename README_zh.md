@@ -101,6 +101,8 @@
 | 孤立 `mmap` 检测（FD 已关闭） | — | **25.37 ms** | 23.85 ms |
 | 无损解锁（`sudo`，不杀进程） | **8 ms**（Mach `task_for_pid` + 远程 `dup2(/dev/null)`） | **69 ms**（`mach_vm_deallocate` 卸载孤立 `mmap`） | 不支持解锁 |
 
+![macOS 实测对比](website/assets/benchmark_macos_zh.png)
+
 ---
 
 ## 分发形态与官方下载站
