@@ -326,7 +326,9 @@ Function OnBtnInstall
     GetFunctionAddress $0 ExtractFunc
     BgWorker::CallAndWait
 
-    ExecWait '"$INSTDIR\unlocker.exe" shell-ext install --machine'
+    nsExec::ExecToStack '"$INSTDIR\unlocker.exe" shell-ext install --machine'
+    Pop $0
+    Pop $1
 
 	Call CreateShortcut
 	CreateShortCut "$DESKTOP\${PRODUCT_NAME}.lnk" "$INSTDIR\${EXE_NAME}" "" "$INSTDIR\logo.ico"
@@ -499,8 +501,12 @@ Function un.onUninstall
 	IntOp $UnInstallValue 0 + 1
 	
 	Call un.DeleteShotcutAndInstallInfo
-	ExecWait '"$INSTDIR\unlocker.exe" shell-ext uninstall --machine'
-	ExecWait '"$INSTDIR\unlocker.exe" shell-ext uninstall'
+	nsExec::ExecToStack '"$INSTDIR\unlocker.exe" shell-ext uninstall --machine'
+	Pop $0
+	Pop $1
+	nsExec::ExecToStack '"$INSTDIR\unlocker.exe" shell-ext uninstall'
+	Pop $0
+	Pop $1
 
 	IntOp $UnInstallValue $UnInstallValue + 8
     
