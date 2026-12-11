@@ -435,9 +435,17 @@ int main() {
         ChildProc child;
         Check(child.Start("orphan_mmf", f), "Spawned holder with orphan MMF view (zero handles)");
 #if defined(_WIN32)
-        Check(::DeleteFileW(unlocker::detail::Utf8ToWide(f).c_str()) == FALSE,
-              "Verified DeleteFileW fails before unlock");
-        // Verify Fast mode misses orphan MMF when RM doesn't see it or verify Auto escalates to L3
+        // Note: on Windows Server 2022/2025 NTFS, DeleteFileW on a data-mapped file with 0 open handles
+        // can unlink the directory entry immediately; verify orphan MMF presence non-destructively via Scan first.
+        unlocker::ScanOptions preScan;
+        preScan.mode = unlocker::UnlockMode::Deep;
+        auto preRep = unlocker::Scan(f, preScan);
+        bool preOrphan = false;
+        for (const auto& l : preRep.discovered_locks) {
+            if (l.kind == unlocker::LockKind::MemoryMapView && l.is_orphan_mmf) preOrphan = true;
+        }
+        Check(preOrphan, "Verified orphan MMF view is active before unlock");
+        // Verify Auto mode escalates to Layer 3 and unmaps orphan MMF cleanly
         unlocker::UnlockOptions autoOpts;
         autoOpts.scan.mode = unlocker::UnlockMode::Auto;
         auto rep = unlocker::Unlock(f, autoOpts);
@@ -744,9 +752,10 @@ int main() {
         Check(occ.is_locked, "Inspect detected folder is locked");
         Check(occ.by_process.size() == 2, "Inspect grouped locks into 2 distinct locking programs (" + std::to_string(occ.by_process.size()) + ")");
         Check(occ.by_file.size() == 2, "Inspect grouped locks into 2 distinct locked files (" + std::to_string(occ.by_file.size()) + ")");
-        // Verify 100% read-only (neither file was unlocked!)
+        // Verify 100% read-only (neither file was unlocked; avoid DeleteFileW on handleless f2 on Server NTFS!)
+        auto occAfter = unlocker::Inspect(dir, sOpts);
         Check(::DeleteFileW(unlocker::detail::Utf8ToWide(f1).c_str()) == FALSE &&
-              ::DeleteFileW(unlocker::detail::Utf8ToWide(f2).c_str()) == FALSE,
+              occAfter.by_process.size() == 2 && occAfter.by_file.size() == 2,
               "Inspect was 100% read-only (both files remained locked afterward)");
 
         // Verify JSON schema of OccupancyReport
