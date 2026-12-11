@@ -27,20 +27,26 @@ foreach ($f in @($cliExe, $guiExe, $shellDll)) {
 $tmpRoot = Join-Path $env:TEMP ("unlocker_pkg_" + [Guid]::NewGuid().ToString("N"))
 New-Item -ItemType Directory -Force -Path $tmpRoot | Out-Null
 
-# Copy binaries to a staging dir before strip / upx -1 so build dir stays clean
+# Copy binaries to rawStage (un-UPXed for NSIS solid LZMA deduplication) and binStage (UPXed for CLI/Portable)
+$rawStage = Join-Path $tmpRoot "raw"
 $binStage = Join-Path $tmpRoot "bin"
-New-Item -ItemType Directory -Force -Path $binStage | Out-Null
-Copy-Item $cliExe, $guiExe, $shellDll $binStage
-$cliExe   = Join-Path $binStage "unlocker.exe"
-$guiExe   = Join-Path $binStage "unlocker-gui.exe"
-$shellDll = Join-Path $binStage "unlocker_shell_ext.dll"
+New-Item -ItemType Directory -Force -Path $rawStage, $binStage | Out-Null
+Copy-Item $cliExe, $guiExe, $shellDll $rawStage
+$rawCliExe   = Join-Path $rawStage "unlocker.exe"
+$rawGuiExe   = Join-Path $rawStage "unlocker-gui.exe"
+$rawShellDll = Join-Path $rawStage "unlocker_shell_ext.dll"
 
 $stripCmd = Get-Command strip -ErrorAction SilentlyContinue
 if ($stripCmd) {
-    foreach ($b in @($cliExe, $guiExe, $shellDll)) {
+    foreach ($b in @($rawCliExe, $rawGuiExe, $rawShellDll)) {
         & $stripCmd.Source --strip-all $b 2>$null
     }
 }
+
+Copy-Item $rawCliExe, $rawGuiExe, $rawShellDll $binStage
+$cliExe   = Join-Path $binStage "unlocker.exe"
+$guiExe   = Join-Path $binStage "unlocker-gui.exe"
+$shellDll = Join-Path $binStage "unlocker_shell_ext.dll"
 
 if ($CompressUpx) {
     $upxCmd = Get-Command upx -ErrorAction SilentlyContinue
@@ -111,7 +117,7 @@ pause
 
         $appStage = Join-Path $tmpRoot "app_stage"
         New-Item -ItemType Directory -Force -Path $appStage | Out-Null
-        Copy-Item $guiExe, $cliExe, $shellDll, (Join-Path $absRepo "SKILL.md"), (Join-Path $absRepo "LICENSE"), (Join-Path $absRepo "packaging\windows\EULA.txt") $appStage
+        Copy-Item $rawGuiExe, $rawCliExe, $rawShellDll, (Join-Path $absRepo "SKILL.md"), (Join-Path $absRepo "LICENSE"), (Join-Path $absRepo "packaging\windows\EULA.txt") $appStage
 
         $appFiles = Get-ChildItem $appStage -File
         $total = $appFiles.Count
