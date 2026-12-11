@@ -40,7 +40,6 @@ A header-only C++20, fast, cross-platform Ring3 unlocker library, CLI, 7-languag
 - [x] 7-language Native Desktop UI (`简体中文` / `繁體中文` / `English` / `日本語` / `한국어` / `Español` / `Deutsch` — Windows `unlocker-gui.exe`, macOS `Unlocker.app` + Finder Services, Linux GTK3/WebKit2GTK + Web UI) & single-item Windows Explorer COM Shell Extension (`unlocker_shell_ext.dll`)
 - [x] One-liner CLI & stdin pipe support (`unlocker "<path>"`, `unlocker 'unlock "<path>" deep as json'`, `echo 'inspect "<path>" as json' | unlocker`) + built-in AI Agent [SKILL.md](SKILL.md)
 - [x] Release packages in 3 formats (**Installer**, **CLI**, **Portable/Green**) & device-detecting download website (`website/` ready for Vercel)
-- [ ] Support terminating protected Ring3/PPL processes (kernel driver required)
 
 ---
 

@@ -40,7 +40,6 @@
 - [x] 支持 7 国语言的原生桌面 UI（`简体中文` / `繁體中文` / `English` / `日本語` / `한국어` / `Español` / `Deutsch`；Windows Explorer 右键单入口 `"Unlocker"` 先展示占用列表再由用户确认解锁；macOS `Unlocker.app` + Finder 右键服务；Linux GTK3/WebKit2GTK + 内置 Web UI）
 - [x] 支持 `filens`/`drj` 风格一句话命令行调用与标准输入管道（`unlocker "<路径>"`、`unlocker '深度解锁 "<路径>" json'`、`echo 'inspect "<路径>" as json' | unlocker`）+ 经过消融实验验证的 AI Agent [SKILL.md](SKILL.md)
 - [x] 提供 **安装包**、**命令行版**、**绿色便携版** 三形态发行包（配套自动识别机型的官网下载站）
-- [ ] 强杀受保护的 Ring3/PPL 系统进程（需内核驱动）
 
 ---
 
