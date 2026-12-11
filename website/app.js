@@ -30,7 +30,7 @@ const TARGETS = [
       cli:       { file: (v) => `unlocker-${v}-windows-x64-cli.zip`, ext: ".zip", meta: "unlocker.exe + SKILL.md" },
       portable:  { file: (v) => `unlocker-${v}-windows-x64-portable.zip`, ext: ".zip", meta: "免安装 · GUI + CLI + 脚本" }
     },
-    quickCmd: (v) => `irm https://github.com/${REPO}/releases/download/${v}/unlocker-${v}-windows-x64-cli.zip -OutFile unlocker.zip; Expand-Archive unlocker.zip -Force; .\\unlocker\\unlocker.exe "C:\\path\\to\\locked"`
+    quickCmd: (v) => `irm https://gh-proxy.com/https://github.com/${REPO}/releases/download/${v}/unlocker-${v}-windows-x64-cli.zip -OutFile unlocker.zip; Expand-Archive unlocker.zip -Force; .\\unlocker\\unlocker.exe "C:\\path\\to\\locked"`
   },
   {
     id: "windows-arm64",
@@ -43,7 +43,7 @@ const TARGETS = [
       cli:       { file: (v) => `unlocker-${v}-windows-arm64-cli.zip`, ext: ".zip", meta: "unlocker.exe + SKILL.md" },
       portable:  { file: (v) => `unlocker-${v}-windows-arm64-portable.zip`, ext: ".zip", meta: "免安装 · GUI + CLI + 脚本" }
     },
-    quickCmd: (v) => `irm https://github.com/${REPO}/releases/download/${v}/unlocker-${v}-windows-arm64-cli.zip -OutFile unlocker.zip; Expand-Archive unlocker.zip -Force; .\\unlocker\\unlocker.exe "C:\\path\\to\\locked"`
+    quickCmd: (v) => `irm https://gh-proxy.com/https://github.com/${REPO}/releases/download/${v}/unlocker-${v}-windows-arm64-cli.zip -OutFile unlocker.zip; Expand-Archive unlocker.zip -Force; .\\unlocker\\unlocker.exe "C:\\path\\to\\locked"`
   },
   {
     id: "windows-x86",
@@ -56,7 +56,7 @@ const TARGETS = [
       cli:       { file: (v) => `unlocker-${v}-windows-x86-cli.zip`, ext: ".zip", meta: "unlocker.exe + SKILL.md" },
       portable:  { file: (v) => `unlocker-${v}-windows-x86-portable.zip`, ext: ".zip", meta: "免安装 · GUI + CLI" }
     },
-    quickCmd: (v) => `irm https://github.com/${REPO}/releases/download/${v}/unlocker-${v}-windows-x86-cli.zip -OutFile unlocker.zip; Expand-Archive unlocker.zip -Force`
+    quickCmd: (v) => `irm https://gh-proxy.com/https://github.com/${REPO}/releases/download/${v}/unlocker-${v}-windows-x86-cli.zip -OutFile unlocker.zip; Expand-Archive unlocker.zip -Force`
   },
   {
     id: "macos-arm64",
@@ -69,7 +69,7 @@ const TARGETS = [
       cli:       { file: (v) => `unlocker-${v}-macos-arm64-cli.tar.gz`, ext: ".tar.gz", meta: "unlocker + SKILL.md" },
       portable:  { file: (v) => `unlocker-${v}-macos-arm64-portable.tar.gz`, ext: ".tar.gz", meta: "免安装 · App + CLI" }
     },
-    quickCmd: (v) => `curl -fsSL https://github.com/${REPO}/releases/download/${v}/unlocker-${v}-macos-arm64-cli.tar.gz | tar -xz && ./unlocker "/path/to/locked"`
+    quickCmd: (v) => `curl -fsSL https://gh-proxy.com/https://github.com/${REPO}/releases/download/${v}/unlocker-${v}-macos-arm64-cli.tar.gz | tar -xz && ./unlocker "/path/to/locked"`
   },
   {
     id: "macos-x64",
@@ -82,7 +82,7 @@ const TARGETS = [
       cli:       { file: (v) => `unlocker-${v}-macos-x64-cli.tar.gz`, ext: ".tar.gz", meta: "unlocker + SKILL.md" },
       portable:  { file: (v) => `unlocker-${v}-macos-x64-portable.tar.gz`, ext: ".tar.gz", meta: "免安装 · App + CLI" }
     },
-    quickCmd: (v) => `curl -fsSL https://github.com/${REPO}/releases/download/${v}/unlocker-${v}-macos-x64-cli.tar.gz | tar -xz && ./unlocker "/path/to/locked"`
+    quickCmd: (v) => `curl -fsSL https://gh-proxy.com/https://github.com/${REPO}/releases/download/${v}/unlocker-${v}-macos-x64-cli.tar.gz | tar -xz && ./unlocker "/path/to/locked"`
   },
   {
     id: "linux-x64",
@@ -95,7 +95,7 @@ const TARGETS = [
       cli:       { file: (v) => `unlocker-${v}-linux-x64-cli.tar.gz`, ext: ".tar.gz", meta: "unlocker + SKILL.md" },
       portable:  { file: (v) => `unlocker-${v}-linux-x64-portable.tar.gz`, ext: ".tar.gz", meta: "免安装 · GUI + CLI" }
     },
-    quickCmd: (v) => `curl -fsSL https://github.com/${REPO}/releases/download/${v}/unlocker-${v}-linux-x64-cli.tar.gz | tar -xz && sudo ./unlocker "/mnt/busy"`
+    quickCmd: (v) => `curl -fsSL https://gh-proxy.com/https://github.com/${REPO}/releases/download/${v}/unlocker-${v}-linux-x64-cli.tar.gz | tar -xz && sudo ./unlocker "/mnt/busy"`
   },
   {
     id: "linux-arm64",
@@ -108,7 +108,7 @@ const TARGETS = [
       cli:       { file: (v) => `unlocker-${v}-linux-arm64-cli.tar.gz`, ext: ".tar.gz", meta: "unlocker + SKILL.md" },
       portable:  { file: (v) => `unlocker-${v}-linux-arm64-portable.tar.gz`, ext: ".tar.gz", meta: "免安装 · GUI + CLI" }
     },
-    quickCmd: (v) => `curl -fsSL https://github.com/${REPO}/releases/download/${v}/unlocker-${v}-linux-arm64-cli.tar.gz | tar -xz && sudo ./unlocker "/mnt/busy"`
+    quickCmd: (v) => `curl -fsSL https://gh-proxy.com/https://github.com/${REPO}/releases/download/${v}/unlocker-${v}-linux-arm64-cli.tar.gz | tar -xz && sudo ./unlocker "/mnt/busy"`
   }
 ];
 
@@ -339,8 +339,17 @@ function t(key) {
   return (I18N[currentLang] && I18N[currentLang][key]) || I18N["en"][key] || key;
 }
 
+const RELEASE_ASSET_SIZES = {};
+
+function formatPackageSize(fileName) {
+  const bytes = RELEASE_ASSET_SIZES[fileName];
+  if (!bytes || bytes <= 0) return "";
+  if (bytes < 1024 * 1024) return ` · ${(bytes / 1024).toFixed(0)} KB`;
+  return ` · ${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+}
+
 function downloadUrl(fileName) {
-  return `https://github.com/${REPO}/releases/download/${RELEASE_VERSION}/${fileName}`;
+  return `https://gh-proxy.com/https://github.com/${REPO}/releases/download/${RELEASE_VERSION}/${fileName}`;
 }
 
 async function detectPlatform() {
@@ -469,12 +478,16 @@ function renderPopover() {
     { kind: "cli",       title: t("pkg_cli_title"),       pkg: sel.packages.cli },
     { kind: "portable",  title: t("pkg_portable_title"),  pkg: sel.packages.portable }
   ];
-  formatsEl.innerHTML = rows.map((r) => `
-    <a class="pop-dl-link" href="${downloadUrl(r.pkg.file(RELEASE_VERSION))}" target="_blank" rel="noopener">
+  formatsEl.innerHTML = rows.map((r) => {
+    const fn = r.pkg.file(RELEASE_VERSION);
+    const sz = formatPackageSize(fn);
+    return `
+    <a class="pop-dl-link" href="${downloadUrl(fn)}" target="_blank" rel="noopener">
       <span>${r.title}</span>
-      <span class="dl-tag">${r.pkg.ext} ↓</span>
+      <span class="dl-tag">${r.pkg.ext}${sz} ↓</span>
     </a>
-  `).join("");
+  `;
+  }).join("");
 }
 
 function renderDownloadMatrix() {
@@ -519,6 +532,7 @@ function renderDownloadMatrix() {
 
   packageGrid.innerHTML = cards.map((c) => {
     const fn = c.pkg.file(RELEASE_VERSION);
+    const sz = formatPackageSize(fn);
     return `
       <article class="pkg-card">
         <div class="pkg-head">
@@ -528,7 +542,7 @@ function renderDownloadMatrix() {
         <p class="pkg-desc">${c.desc}</p>
         <div class="pkg-meta">
           <span>${c.pkg.meta}</span>
-          <span class="mono">${RELEASE_VERSION}</span>
+          <span class="mono">${RELEASE_VERSION}${sz}</span>
         </div>
         <a class="pkg-btn" href="${downloadUrl(fn)}" target="_blank" rel="noopener">
           <span>${t("pkg_dl_btn")} · ${sel.label}</span>
@@ -574,6 +588,13 @@ async function syncLatestRelease() {
     const data = await res.json();
     if (data && typeof data.tag_name === "string" && data.tag_name.length > 0) {
       RELEASE_VERSION = data.tag_name;
+      if (Array.isArray(data.assets)) {
+        data.assets.forEach((a) => {
+          if (a && a.name && typeof a.size === "number") {
+            RELEASE_ASSET_SIZES[a.name] = a.size;
+          }
+        });
+      }
       const verEl = document.getElementById("navVersion");
       if (verEl) verEl.textContent = RELEASE_VERSION;
       renderPopover();

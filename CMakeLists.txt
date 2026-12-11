@@ -81,17 +81,17 @@ if(UNLOCKER_BUILD_GUI)
         endif()
     elseif(APPLE)
         enable_language(OBJCXX)
-        add_executable(Unlocker MACOSX_BUNDLE
+        add_executable(unlocker-gui MACOSX_BUNDLE
             src/gui/macos_gui.mm
         )
-        set_target_properties(Unlocker PROPERTIES
+        set_target_properties(unlocker-gui PROPERTIES
             MACOSX_BUNDLE_INFO_PLIST "${CMAKE_CURRENT_SOURCE_DIR}/packaging/macos/Info.plist.in"
             OUTPUT_NAME "Unlocker"
         )
         find_library(COCOA_FRAMEWORK Cocoa REQUIRED)
         find_library(QUARTZCORE_FRAMEWORK QuartzCore REQUIRED)
-        target_link_libraries(Unlocker PRIVATE unlocker_core ${COCOA_FRAMEWORK} ${QUARTZCORE_FRAMEWORK})
-        target_compile_options(Unlocker PRIVATE -Wall -Wextra -fobjc-arc $<$<CONFIG:Release>:-O3>)
+        target_link_libraries(unlocker-gui PRIVATE unlocker_core ${COCOA_FRAMEWORK} ${QUARTZCORE_FRAMEWORK})
+        target_compile_options(unlocker-gui PRIVATE -Wall -Wextra -fobjc-arc $<$<CONFIG:Release>:-O3>)
     elseif(UNIX)
         find_package(PkgConfig QUIET)
         if(PkgConfig_FOUND)
