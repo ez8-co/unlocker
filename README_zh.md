@@ -194,12 +194,6 @@ int main() {
 
 ---
 
-## 反馈与交流
-
-* email : [orca.zhang@yahoo.com](mailto:orca.zhang@yahoo.com)
-* wechat : zw198932
-* QQ: 529055130
-
 ## 致谢与参考
 
 感谢以下项目与文章（排名不分先后）：

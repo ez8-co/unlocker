@@ -194,12 +194,6 @@ Point your AI coding agent (Antigravity, Claude Code, Codex, Cursor, Gemini CLI)
 
 ---
 
-## Feedback
-
-* email : [orca.zhang@yahoo.com](mailto:orca.zhang@yahoo.com)
-* wechat : zw198932
-* QQ: 529055130
-
 ## References
 
 Thanks to following projects, in no particular order:
