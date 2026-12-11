@@ -113,9 +113,19 @@ pause
         New-Item -ItemType Directory -Force -Path $appStage | Out-Null
         Copy-Item $guiExe, $cliExe, $shellDll, (Join-Path $absRepo "SKILL.md"), (Join-Path $absRepo "LICENSE"), (Join-Path $absRepo "packaging\windows\EULA.txt") $appStage
 
-        $app7z = Join-Path $tmpRoot "app.7z"
-        & $sevenZipExe a -t7z -mx=9 "$app7z" "$appStage\*" | Out-Null
-        if ($LASTEXITCODE -ne 0) { throw "7z failed packing app.7z" }
+        $appFiles = Get-ChildItem $appStage -File
+        $total = $appFiles.Count
+        $appNsh = Join-Path $tmpRoot "app.nsh"
+        $nshLines = @()
+        $idx = 0
+        foreach ($af in $appFiles) {
+            $idx++
+            $nshLines += "Push $total"
+            $nshLines += "Push $idx"
+            $nshLines += "Call ExtractCallback"
+            $nshLines += "File `"$($af.FullName)`""
+        }
+        $nshLines | Set-Content -Path $appNsh -Encoding UTF8
 
         $skinZip = Join-Path $tmpRoot "skin.zip"
         $skinDir = Join-Path $skinRoot "skin"
@@ -123,7 +133,7 @@ pause
         if ($LASTEXITCODE -ne 0) { throw "7z failed packing skin.zip" }
 
         if (Test-Path $absOutExe) { Remove-Item $absOutExe -Force }
-        & $makensisExe /INPUTCHARSET UTF8 /DVERSION_SHORT=$verNum /DPRODUCT_VERSION="$verNum.0" /DARCH=$Arch /DINSTALL_7Z_PATH="$app7z" /DINSTALL_RES_PATH="$skinZip" /DOUT_FILE="$absOutExe" "$absNsi"
+        & $makensisExe /INPUTCHARSET UTF8 /DINSTALL_WITH_NO_NSIS7Z /DAPP_NSH_PATH="$appNsh" /DVERSION_SHORT=$verNum /DPRODUCT_VERSION="$verNum.0" /DARCH=$Arch /DINSTALL_RES_PATH="$skinZip" /DOUT_FILE="$absOutExe" "$absNsi"
         if ($LASTEXITCODE -ne 0) { throw "makensis failed with exit code $LASTEXITCODE" }
     } else {
         # Fallback: produce an installer package ZIP with one-click setup.ps1 (installs to LocalAppData\Programs\Unlocker + PATH + Start Menu + Shell Ext)

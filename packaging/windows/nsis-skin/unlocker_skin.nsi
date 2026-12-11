@@ -16,6 +16,9 @@
 !ifndef INSTALL_RES_PATH
   !define INSTALL_RES_PATH              "skin.zip"
 !endif
+!ifndef APP_NSH_PATH
+  !define APP_NSH_PATH                  "..\app.nsh"
+!endif
 !ifndef OUT_FILE
   !define OUT_FILE                      "unlocker-v${VERSION_SHORT}-windows-${ARCH}-installer.exe"
 !endif
